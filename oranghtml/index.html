@@ -1,69 +1,1755 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Orang HTML</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #fff4e6;
-      font-family: Arial, sans-serif;
-      color: #4a2508;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OrangHTML</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff8f1;--card:#fff;--ink:#2b2118;--mute:#8a7a6c;--line:#f0dfcf;--or:#ff7a1a;--okc:#4cae00;--okbg:#e5f7cf;--bad:#e03a3a;--badbg:#fde1e1;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1410;--card:#261f19;--ink:#f6ece2;--mute:#b3a395;--line:#3b3027;--okbg:#1f3a10;--badbg:#4a1d1d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1410;--card:#261f19;--ink:#f6ece2;--mute:#b3a395;--line:#3b3027;--okbg:#1f3a10;--badbg:#4a1d1d;color-scheme:dark}
+html{height:100%;height:100dvh;overflow:hidden}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100%;display:flex;flex-direction:column;overflow:hidden;font:600 16px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+  header{flex: none;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:2px solid var(--line)}
+.logo{font-weight:900;font-size:22px}.logo span{color:var(--or)}
+#hs{display:flex;gap:8px}#hs b{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:2px 12px;font-weight:900}
+nav{flex:none;display:flex;background:var(--card);border-top:2px solid var(--line)}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:800 12px Nunito,system-ui;padding:8px 2px;cursor:pointer}
+nav button i{display:block;font-style:normal;font-size:22px}nav button.on{color:var(--or)}
+main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:60px;padding:16px max(16px,calc((100% - 720px)/2)) 32px}
+@media(min-width:800px){body{display:grid;grid-template-columns:190px 1fr;grid-template-rows:auto 1fr}
+  nav{grid-row:1/3;grid-column:1;flex-direction:column;border-top:0;border-right:2px solid var(--line);padding:70px 10px 0}nav button{flex:none;text-align:left;font-size:15px;padding:12px;border-radius:14px}nav button i{display:inline;margin-right:10px}nav button.on{background:var(--line)}header{grid-column:2}main{grid-column:2}}
+.chips{position:sticky;top:0;z-index:9;display:flex;gap:8px;overflow-x:auto;padding:8px 0;background:var(--bg)}
+.chips a{flex:none;cursor:pointer;border:2px solid var(--c);color:var(--c);border-radius:20px;padding:2px 12px;font-weight:900}
+.ban{display:flex;justify-content:space-between;align-items:center;color:#fff;border-radius:18px;padding:14px 18px;margin:22px 0 6px}
+  .ban h2{margin:0;font-size:24px;font-weight:900}.ban small{opacity:.85;font-weight:800}.ban b{font-size:20px}
+.unit{text-align:center;color:var(--mute);font-size:14px;margin:22px 0 8px;display:flex;align-items:center;gap:10px}
+.unit::before,.unit::after{content:"";flex:1;height:2px;background:var(--line)}
+.node{display:flex;flex-direction:column;align-items:center;margin:14px 0}
+.node button{width:70px;height:70px;border-radius:50%;border:0;background:var(--c);color:#fff;font-size:28px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.22);transition:transform .1s}
+  .node button:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.node button.done{background:#ffc400;color:#5a3b00}
+.node button.cur{animation:pl 1.6s infinite}@keyframes pl{0%{outline:0 solid var(--c)}70%{outline:12px solid transparent}}
+.node span{margin-top:10px;font-weight:800;font-size:14px;text-align:center;max-width:180px}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;color:var(--mute)}
+.rev{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:2px solid var(--or);border-radius:16px;padding:12px 14px;margin:10px 0}.rev small{display:block;color:var(--mute)}.rev .big{min-width:0;padding:10px 20px}
+  
+  .pt{font-size:26px;font-weight:900;margin:8px 0}.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;font-size:14px}.stat b{display:block;font-size:26px;font-weight:900}
+.pbar{height:14px;border-radius:9px;background:var(--line);overflow:hidden;flex:1}.pbar i{display:block;height:100%;background:var(--or);border-radius:9px;transition:width .4s}
+  .lvl{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:6px}
+.chart{display:flex;gap:8px;align-items:flex-end;height:120px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px}
+.chart div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.chart i{width:100%;background:var(--or);border-radius:6px 6px 0 0;min-height:3px}.chart small{color:var(--mute)}
+.trk{display:flex;align-items:center;gap:10px;margin:8px 0}.trk span{width:140px;font-weight:800}
+h3{margin:20px 0 8px}
+button.big{border:0;background:var(--or);color:#fff;font:900 17px Nunito,system-ui;padding:13px 28px;border-radius:14px;box-shadow:0 4px 0 #c75a00;cursor:pointer;min-width:150px}
+  button.big:disabled{background:var(--line);color:var(--mute);box-shadow:0 4px 0 var(--mute);cursor:default}
+button.ghost{border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 14px Nunito,system-ui;padding:8px 14px;border-radius:12px;cursor:pointer;}
+button.ghost2{border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 14px Nunito,system-ui;padding:8px 14px;border-radius:12px;cursor:pointer;width:120px;height:50px;}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+  textarea{width:100%;font:500 14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#2a211a;color:#ffe9d2;border:2px solid var(--line);border-radius:14px;padding:12px;tab-size:2;resize:vertical}
+#pgc{min-height:240px}
+iframe{width:100%;height:200px;border:2px solid var(--line);border-radius:14px;background:#fff;margin-top:10px}#pgf{height:340px; background: #1a1410}
+#pl{position:fixed;inset:0;height:100dvh;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#top{display:flex;align-items:center;gap:14px;max-width:700px;width:100%;margin:0 auto;padding:14px 16px}
+  .x{border:0;background:none;color:var(--mute);font-size:26px;cursor:pointer;font-weight:900}
+#bar{flex:1;height:16px;background:var(--line);border-radius:10px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--or);border-radius:10px;transition:width .4s}
+#pb{flex:1;overflow:auto;max-width:700px;width:100%;margin:0 auto;padding:6px 16px 24px}#pb h2{font-size:24px;font-weight:900;margin:8px 0}
+code{background:var(--line);border-radius:6px;padding:0 5px;font:700 .9em ui-monospace,Menlo,monospace}
+pre.code{position:relative;background:#2a211a;color:#ffe9d2;border-radius:14px;padding:26px 14px 12px;overflow:auto;margin:12px 0;font:500 14px/1.6 ui-monospace,Menlo,monospace}
+  pre.code span{position:absolute;top:6px;right:12px;color:#ff9c4d;font-size:12px;font-weight:800}pre.code code{background:none;padding:0;color:inherit;font:inherit}
+.opts{display:grid;gap:10px;margin-top:14px}.opts.two{grid-template-columns:1fr 1fr}
+.opt,.ln{border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font:800 16px Nunito,system-ui;text-align:left;cursor:pointer}
+  .opt.sel,.ln.sel{border-color:var(--or);background:rgba(255,122,26,.12)}
+.opt.good,.ln.good{border-color:var(--okc);background:var(--okbg)}.opt.bad,.ln.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled,.ln:disabled{color:var(--ink);cursor:default}
+.lines{background:#2a211a;border-radius:14px;padding:8px;margin-top:14px;display:grid;gap:4px}
+.ln{display:flex;gap:12px;background:transparent;border-width:2px;border-color:transparent;color:#ffe9d2;padding:6px 10px;border-radius:10px;font:500 14px ui-monospace,Menlo,monospace;white-space:pre-wrap}.ln i{color:#ff9c4d;font-style:normal;min-width:18px}
+.ln:disabled{color:#ffe9d2}.ln.sel{border-color:var(--or)}
+  #ed{min-height:170px;margin-top:12px}
+#ft{border-top:2px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:flex-end;max-width:700px;width:100%;margin:0 auto}
+#ft:has(.fb){max-width:none;padding:0;border:0}
+.fb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.fb>div{max-width:520px;margin-left:max(0px,calc(50vw - 350px))}.fb p{margin:4px 0 0}.fb pre{margin:6px 0 0;white-space:pre-wrap;font:600 13px ui-monospace,Menlo,monospace}
+  .fb.ok{background:var(--okbg);color:#2f7d00}.fb.no{background:var(--badbg);color:var(--bad)}.fb b{font-size:20px;font-weight:900}
+.fb.ok .big{background:var(--okc);box-shadow:0 4px 0 #2f7d00}.fb.no .big{background:var(--bad);box-shadow:0 4px 0 #a01f1f}
+.fin{text-align:center;padding-top:40px}.em{font-size:80px}.fin h1{font-weight:900}.fin .grid{max-width:320px;margin:20px auto}
+#qd{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:20px}
+
+  #qd div{background:var(--card);border-radius:20px;padding:22px;max-width:360px;text-align:center}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:20px;z-index:99;font-weight:800}
+/* Dokunma vurgusu ve odak çerçevelerini kapat */
+* { -webkit-tap-highlight-color: transparent; }
+button, a, input, select, textarea { outline: none; }
+button:focus, button:active, a:focus, a:active { outline: none; box-shadow: none; }
+  /* Metin kopyalama engeli (input'lar hariç) */
+* { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+
+/* Başarımlar */
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ach{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 10px 12px;border-radius:18px;background:var(--card);border:2px solid var(--line);opacity:.7}
+.ach small{color:var(--mute);font-size:12px;line-height:1.3}
+
+  .ach em{font-style:normal;font-size:11px;font-weight:800;color:var(--mute)}
+.ach .pbar{width:80%;height:8px;flex:none;margin-top:4px}
+.ach-ic{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:var(--line);margin-bottom:6px}
+.ach:not(.on) .ach-ic{filter:grayscale(1)}
+  .ach.on{opacity:1;border-color:var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card) 70%);box-shadow:0 0 18px color-mix(in srgb,var(--c) 35%,transparent)}
+.ach.on .ach-ic{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.45),transparent 45%),var(--c);box-shadow:0 4px 0 rgba(0,0,0,.25),0 0 0 4px var(--card),0 0 0 7px var(--c)}
+  .ach.on::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:shn 4s infinite}
+@keyframes shn{0%,60%{left:-60%}100%{left:130%}}
+.ach-pop{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--c);border-radius:18px;padding:10px 20px 10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.4),0 0 24px var(--c);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+  .ach-pop .ach-ic{width:48px;height:48px;font-size:24px;margin:0;background:var(--c);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--c)}
+.ach-pop small{display:block;color:var(--mute);font-size:11px}.ach-pop b{font-size:17px}
+@keyframes pop{from{transform:translate(-50%,-140%) scale(.8);opacity:0}}
+
+/* Yenilikler */
+.goal{display:flex;align-items:center;gap:16px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin:8px 0}
+.goal small{display:block;color:var(--mute)}
+.ring{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--or) calc(var(--p)*1%),var(--line) 0);position:relative;flex:none}
+.ring::before{content:"";position:absolute;inset:8px;background:var(--card);border-radius:50%}
+.ring b{position:relative;font-size:15px}
+  .gs{display:flex;gap:6px;margin-top:6px}.gs .ghost{padding:2px 10px;font-size:13px}.gs .ghost.on{border-color:var(--or);color:var(--or)}
+.cf{position:fixed;top:-14px;width:9px;height:14px;border-radius:2px;z-index:120;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+  .heat{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;overflow-x:auto}
+.heat i{width:14px;height:14px;border-radius:4px;background:var(--line)}
+.heat i.l1{background:#ffd9b8}.heat i.l2{background:#ffb066}.heat i.l3{background:#ff7a1a}.heat i.l4{background:#d95f00}
+.prof{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin:8px 0}
+  .prof .av{font-size:40px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--line);flex:none}
+.prof input{width:100%;font:800 18px Nunito,system-ui;background:transparent;color:var(--ink);border:0;border-bottom:2px solid var(--line);padding:4px 0}
+.avs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.avs button{border:2px solid var(--line);background:var(--card);border-radius:12px;font-size:20px;padding:2px 8px;cursor:pointer}
+.avs button.on{border-color:var(--or)}
+  @keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes pop2{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes slide{from{transform:translateY(100%)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes shim{from{background-position:200% 0}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes fillx{from{transform:scaleX(0)}}
+
+  /* giriş */
+#v>*:not(.chips){animation:up .45s both}
+#v>:nth-child(n+3){animation-delay:.06s}
+#v>:nth-child(n+5){animation-delay:.12s}
+#pl{animation:fadein .25s}
+#pb>*{animation:up .35s both}
+.opt{animation:up .35s both}
+.opt:nth-child(2){animation-delay:.05s}.opt:nth-child(3){animation-delay:.1s}.opt:nth-child(4){animation-delay:.15s}
+
+  /* geri bildirim */
+.fb{animation:slide .3s cubic-bezier(.2,.9,.3,1.1)}
+.opt.good,.ln.good{animation:pop2 .4s}
+.opt.bad,.ln.bad{animation:shake .4s}
+/* canlı çubuklar */
+#bar i{background:linear-gradient(90deg,var(--or),#ffb066,var(--or));background-size:200% 100%;animation:shim 1.6s linear infinite}
+.chart i{transform-origin:bottom;animation:grow .6s both}
+.pbar i{transform-origin:left;animation:fillx .8s both}
+
+  /* bitiş ekranı */
+.em{animation:bounce 1s ease-in-out 3}
+.fin .stat{animation:up .5s both}.fin .stat:nth-child(2){animation-delay:.15s}
+/* dokunma hissi */
+.opt,.ln,button.ghost,button.big{transition:transform .12s,border-color .15s,background .15s}
+button.big:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.opt:active{transform:scale(.98)}
+  nav button i{transition:transform .2s}
+nav button.on i{animation:pop2 .4s}
+@media(hover:hover){.opt:hover:not(:disabled),.ln:hover:not(:disabled){transform:translateY(-2px)}.node button:hover:not(:active){transform:translateY(-3px)}}
+@media(max-width:799px){nav button.on{box-shadow:inset 0 3px 0 var(--or)}}
+.ban{background-image:linear-gradient(135deg,rgba(255,255,255,.22),transparent 60%)!important;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+  .stat,.lvl,.chart{box-shadow:0 3px 0 var(--line)}
+/* hareketi azaltmak isteyenler için */
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.cf{display:none}}
+.sq{width:100%;font:700 16px Nunito,system-ui;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:6px 0 2px}
+  .sq:focus{border-color:var(--or)}
+#cert{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:16px;animation:fadein .25s}
+.cbox{background:var(--card);border:3px solid var(--c);border-radius:20px;padding:8px;box-shadow:0 0 40px var(--c);max-width:420px}
+.cin{border:2px dashed var(--c);border-radius:14px;padding:24px 18px;text-align:center}
+  .cin h1{margin:6px 0;font-size:30px;color:var(--c)}.cin h2{margin:6px 0}.cin p{margin:4px 0}.cin small{color:var(--mute)}
+.vid{position:relative;aspect-ratio:16/9;margin:12px 0}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:14px;background:#000}
+.tm{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.tm .pbar{height:10px}
+.tm .pbar i{background:linear-gradient(90deg,#e03a3a,#ff7a1a);transition:width .2s linear;animation:none}
+  .tm b{min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.tm.low b{color:var(--bad);animation:pop2 .5s infinite}
+.node button.ch{box-shadow:0 6px 0 rgba(0,0,0,.22),0 0 0 5px var(--bg),0 0 0 8px var(--c)}
+#chat{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.msg{max-width:85%;padding:10px 14px;border-radius:18px;line-height:1.45;animation:up .3s both}
+  .msg.me{align-self:flex-end;background:var(--or);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:var(--card);border:2px solid var(--line);border-bottom-left-radius:6px}
+.msg .big{display:block;margin-top:8px;min-width:0;padding:8px 16px;font-size:14px}
+.chips2{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.cin2{display:flex;gap:8px;align-items:center;position:sticky;bottom:0;background:var(--bg);padding:8px 0}
+  .cin2 .sq{margin:0}
+code,pre.code,pre.code code,.fb pre{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.cp{position:absolute;top:4px;left:8px;border:0;background:rgba(255,255,255,.14);color:#ffe9d2;border-radius:8px;padding:2px 10px;font:800 12px Nunito,system-ui;cursor:pointer}
+.cp:active{transform:scale(.95)}
+.cin2 .ghost{padding:10px 12px;font-size:18px}
+  /* Kış ve yılbaşı efektleri */
+#winterFX{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.wflake{position:absolute;top:-35px;color:#a8e8ff;text-shadow:0 0 9px #72d9ff,0 0 18px #b8f2ff;animation:wfall linear infinite;opacity:.8}
+@keyframes wfall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg)}}
+body>header,body>nav,body>main{position:relative;z-index:1}
+  html[data-xmas="1"]{--bg:#101b20;--card:#172a2b;--ink:#effff5;--mute:#a8c4bb;--line:#29443d;--or:#d7ad48;--okc:#42ad72;--okbg:#173d2b;--bad:#e05b63;--badbg:#461f2a;color-scheme:dark}
+html[data-xmas="1"] .logo span{color:#d7ad48}
+html[data-xmas="1"] header{border-bottom-color:#a52d3b}
+html[data-xmas="1"] nav{border-color:#a52d3b}
+html[data-xmas="1"] .ban{background-color:#176b4b!important}
+html[data-xmas="1"] button.big{background:#a52d3b;box-shadow:0 4px 0 #681b29}
+  html[data-xmas="1"] .pbar i{background:linear-gradient(90deg,#a52d3b,#d7ad48,#168454)}
+.passbox{background:linear-gradient(145deg,#172e35,#183d36);border:2px solid #65cce8;border-radius:20px;padding:17px;margin:18px 0;color:#efffff}
+.passbox h2{margin:0;color:#b8edff}
+  .passbox .pbar{background:#294b58}
+.passlevel{background:var(--card);border:2px solid var(--line);border-radius:15px;padding:13px;margin:9px 0}
+.passlevel.claimed{border-color:#42ad72}
+.passlevel.locked{opacity:.65}
+.passlevel b{font-size:16px}
+  .passreward{color:#79dafa;font-weight:900}
+.coin{color:#f5c84c;font-weight:900}
+.themegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.themeitem{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.themeitem.active{border-color:var(--or)}
+</style>
+  </head>
+  <body>
+<header><div class="logo" onclick="adminUnlock()" style="cursor:pointer">🍊 Orang<span>HTML</span></div><div id="hs"></div></header>
+<nav>
+<button data-v="learn" onclick="go('learn')"><i>💻</i>Dersler</button>
+<button data-v="stats" onclick="go('stats')"><i>🎖️</i>İstatistikler</button>
+<button data-v="pg" onclick="go('pg')"><i>🎮</i>Oyun Alanı</button>
+<button data-v="notes" onclick="go('notes')"><i>📌</i>Notlar</button>
+<button data-v="ai" onclick="go('ai')"><i>🧑‍💻</i>MiniCoder</button>
+  </nav>
+    <main id="v"></main>
+<p style="background:red;font-size:13px;width:360px;height:20px;border-radius:12px 12px 0 0;text-align:center">Henüz tüm dersler tamamlanmadı.</p>
+<div id="pl" hidden><div id="top"><button class="x" onclick="quit()" aria-label="Kapat">✕</button><div id="bar"><i></i></div></div><div id="pb"></div><div id="ft"></div></div>
+<div id="qd" hidden><div><p style="font-size: 100px; text-align: center">😢</p><h2>Dersten çıkılsın mı?</h2><p class="mute">Bu dersteki ilerlemen kaybolacak,daha sonra tekrar girebilirsin.</p><div class="row" style="justify-content:center;padding:0"><button class="big" style="min-width:0" onclick="$('#qd').hidden=true">Geri dön</button><button class="ghost2" onclick="closePl()">Çık</button></div></div></div>
+    <!--
+DERS YAZIM REHBERİ (aşağıdaki seed bloğuna yazılır)
+- Dersleri tek satırlık ===== ayırır, alıştırmaları --- ayırır.
+- Başlık: "# Ders adı", sonra id: / dil: (html css js sql db) / unite:
+- Her derse benzersiz id ver; kullanıcı ilerlemesi buna göre saklanır.
+- Kod bloğu: ~~~html ... ~~~   Satır içi kod: {{<h1>}}
+- Alıştırma türleri: bilgi, coktan, dogruyanlis, yanlis-satir, kod
+- coktan: "+ doğru seçenek" / "- yanlış seçenek"
+- dogruyanlis ve yanlis-satir: "= doğru" ya da "= 2" (satır no)
+- kod: ~~~baslangic ve ~~~cevap blokları, icerir: ..., regex: ..., ipucu: ..., aciklama: ...
+-->
+    <script type="text/plain" id="seed"># HTML’ye Giriş
+id: html-1
+dil: html
+unite: Temel
+---
+bilgi: HTML nedir?
+HTML, web sayfalarının iskeletidir. Her öğe bir **etiket** ile yazılır.Anlamı **HyperText Markup Language**dir.
+
+---
+coktan: HTML nedir?
++ {{Web Sayfalarının Temel Dili}}
+- {{İşletim Sistemlerinin Temel Dili}}
+- {{En Yaygın Yazılım Dili}}
+aciklama: HTML web sayfalarının temeli olan dildir.
+---
+dogruyanlis: HTML’de etiketler kullanılamaz.
+= yanlış
+---
+coktan: HTML’nin anlamı nedir?
+- HyperText Mess Language
+- Hard Technology Marking Language
++ HyperText Markup Language
+aciklama: {{<p>}} etiketi {{</p>}} ile kapatılmamış.
+=====
+      # Etiketler ve Başlık
+id: html-2
+dil: html
+unite: Temel
+---
+bilgi: HTML’de kodlamak için etiketler kullanılır. {{<}}**etiketadı**{{>}} başlangıç etiketidir. Bitiş etiketleri ise {{/}} ile başlar. İçerik etiketlerin arasına yazılır.
+---
+coktan: HTML’de bir etiket nasıl görünür?
+- {{<etiket>}} **içerik** {{<etiket>}}
++ {{<etiket>}} **içerik** {{</etiket>}}
+- {{</etiket}} **içerik** {{</etiket>}}
+---
+bilgi: HTML’de başlıklar yapmak için **h1** kullanılır. Yazı büyüyecekse h’nin yanındaki sayı küçülür. h6’ya  kadar başlık türü vardır.
+---
+coktan: En küçük başlık hangisidir?
+- h1
++ h6
+- h3
+aciklama: h’nin yanındaki sayı büyüdükçe yazı küçülür.
+---
+kod: Sayfanın ana başlığını “HTML Öğreniyorum” yapın ve “HTML” ile “CSS” olarak iki alt başlığa ayırın.
+~~~baslangic
+<h1></h1>
+<h2></h2>
+<h2></h2>
+~~~
+~~~cevap
+<h1>HTML Öğreniyorum</h1>
+<h2>HTML</h2>
+<h2>CSS</h2>
+~~~
+=====
+      # Paragraf ve Yazı
+id: html-3
+dil: html
+unite: Temel
+---
+bilgi: HTML’de {{<p>}} etiketi ile paragraflar oluşturabiliriz. Sade yazı yazmak bazen kodu bozabilir.p etiketinin de bir kapanış etiketi vardır.
+~~~html
+<p>Merhaba Dünya!</p>
+~~~
+---
+kod: “Benim Sayfam” başlığı altında “HTML eğlenceli” paragrafı yaz.
+~~~baslangic
+<h1></h1>
+<p></p>
+~~~
+~~~cevap
+<h1>Benim Sayfam</h1>
+<p>HTML eğlenceli</p>
+~~~
+---
+bilgi:
+# Yazı Çeşitleri
+italik için iki çeşit yol vardır
+~~~html
+<em>Metin</em>
+~~~
+~~~html
+<i>Metin</i>
+~~~
+---
+bilgi:
+kalın için de iki çeşit yol vardır
+~~~html
+<strong>Metin</strong>
+~~~
+~~~html
+<b>Metin</b>
+~~~
+---
+bilgi: italik ve kalın metinler diğer etiketlerin içinde kullanılabilir.İkisi de kapanış etiketi gerektirir.
+⚠️ Dikkat: {{<em>}} ve {{<strong>}} tarayıcıya metnin önemli olduğunu bildirir, {{<b>}} ve {{<i>}} ise yalnızca görünüşünü ayarlar.
+~~~html
+<p>Bu <em>yazı</em> çok <strong>önemli!</strong></p>
+~~~
+~~~html
+<p>Bu <i>yazı</i> çok <b>önemli!</b></p>
+~~~
+=====
+          # Yazı Çeşitlerinin Kullanımı
+id: html-4
+dil: html
+unite: Temel
+---
+bilgi: Yazı çeşitleri hakkında bilgilerimizi pekiştirmek için etkinlik yapalım.
+---
+coktan: Hangisi ile italik yazı yapılabilir?
++ {{<em>}}
+- {{<italic>}}
+- {{<b>}}
+aciklama: İtalik yazı için em ve i etiketi kullanılır.
+---
+kod: Paragraftaki “önemli” kelimesini {{<b>}} ile kalın yapalım
+~~~baslangic
+<p>Bu önemli bilgiyi sakın kaybetme.</p>
+~~~
+~~~cevap
+<p>Bu <b>önemli</b> bilgiyi sakın kaybetme.</p>
+~~~
+=====# HTML’de Yorumlar
+id: html-5
+dil: html
+unite: Temel
+---
+bilgi: HTML’de yorumlar, kodda bir yeri hemen bulmak veya işini kolaylaştırmak için kullanılır,kullanıcılar göremez.Şu şekilde yorum ekleyebilirsin:
+~~~html
+<!--- Hakkımda bölümü --->
+<h1>Hakkımda</h1>
+<p>Merhaba!</p>
+~~~
+---
+kod: Ana başlığın üstüne “Bu benim sayfam” diye yorum ekle.
+~~~baslangic
+<!--- BURAYA --->
+<h1>Sayfam</h1>
+<h2>Benim Hakkımda</h2>
+~~~
+~~~cevap
+<!--- Bu benim sayfam --->
+<h1>Sayfam</h1>
+<h2>Benim Hakkımda</h2>
+~~~
+=====
+      # Satır Sonları
+id: html-6
+dil: html
+unite: Temel
+---
+bilgi: Satır sonları yapmak için {{<br>}} etiketini kullanırız.Kapanış etiketi yoktur.Başka etiketler içine girebilir,görevi sonraki satıra atlamaktır.
+~~~html
+<p>Birinci satır<br>İkinci satır</p>
+~~~
+---
+coktan: br etiketi ne işe yarar?
+- boşluk bırakmaya
+- metni kalın yapmaya
++ sonraki satıra atlamaya
+---
+kod: Paragraftaki “birinci” ve “ikinci” kelimelerini farklı satırlara ayır.
+~~~baslangic
+<p>Birinci İkinci</p>
+~~~
+~~~cevap
+<p>Birinci<br>İkinci</p>
+~~~
+=====
+      # Bir HTML’nin Temeli
+id: html-7
+dil: html
+unite: Temel
+---
+bilgi: Bir html’nin en başına {{<!DOCTYPE html>}} yazılır. Bu, tarayıcının dosyayı bir html dosyası olarak algılamasını sağlar.
+~~~html
+<!DOCTYPE html>
+~~~
+---
+coktan: DOCTYPE ne işe yarar?
+- dosyanın çalışmasına
+- bir işe yaramaz
++ tarayıcının dosyayı algılamasını sağlar
+aciklama: DOCTYPE, tarayıcının dosyanın html olduğunu bilmesini sağlar.
+---
+bilgi: DOCTYPE etiketinden sonra html etiketi gelir.Onun içinde sırayla head ve body gelir. Head içine tarayıcı sayfayı nasıl tanıyacak, body içine ise sayfanın kullanıcının göreceği kısmını koyarız.
+---
+bilgi: Head etiketinin içine {{title}} etiketini koyarız. Bu tarayıcının sayfamızın adını nasıl göstereceğini belirler. meta etiketini daha sonra öğreneceğiz.
+Body içine Sayfa başlığı, alt başlık, paragraf gibi şeyler getireceğiz.
+---
+kod: Sayfaya “HTML Öğreniyorum” diye bir başlık koy.
+~~~baslangic
+<!--- kod bunun altına gelecek --->
+
+<h1>HTML rehberim</h1>
+<p>Bugün, paragraf yazmasını öğrendim.</p>
+~~~
+~~~cevap
+<!--- kod bunun altına gelecek --->
+<title>HTML Öğreniyorum</title>
+<h1>HTML rehberim</h1>
+<p>Bugün, paragraf yazmasını öğrendim.</p>
+~~~
+---
+bilgi: Pekiştirme Videosu  
+Aşağıdaki videoyu izleyerek konuyu pekiştirebilirsin.
+video: <iframe width="560" height="315" src="https://youtube.com/embed/eUJD3N09gCY?si=-fJ3grpFhmnhRi6e" allowfullscreen></iframe>
+=====
+      
+      # Temel - Ünite Challenge
+id: html-ch1
+dil: html
+unite: Temel
+---
+coktan: HTML'de {{<br>}} ne işe yarar?
++ Satır sonu yapmaya
+- Liste yapmaya
+- Çizim yapmaya
+sure: 25
+---
+kod: {{“Biz bugün film seyrettik”}} paragrafıyla {{“Blog Sayfam”}} ana başlıklı bir kod yazın.
+~~~cevap
+<h1>Blog Sayfam</h1>
+<p>Biz bugün film seyrettik</p>
+~~~
+sure: 120
+---
+yanlis-satir: Yanlış satırı işaretle
+~~~html
+<h1>Mezuniyet Töreni<h1>
+ <p>Yarın akşam yapılacaktır</p>
+ <b>Yer: Okul Bahçesi</b>
+~~~
+=1
+sure: 45
+---
+dogruyanlis: {{<!DOCTYPE}} kodun en sonuna eklenir.
+=yanlış
+sure: 25
+---
+coktan: Hangisi ile kalın metin yapabilirsin?
+- {{<i>}}
+- {{<em>}}
++ {{<strong>}}
+sure: 35
+---
+      kod: Paragraftaki {{önemli}} kelimesi tarayıcıya bunun önemli olduğunu belirtsin (kalın). {{asla}} kelimesi ise italik olarak önemli olduğunu belirtsin.
+~~~baslangic
+<p>Bu çok önemli, asla unutma!</p>
+~~~
+~~~cevap
+<p>Bu çok <strong>önemli</strong>, <em>asla</em> unutma!</p>
+~~~
+sure: 160
+---
+yanlis-satir: Hatalı yeri bul.
+~~~html
+<!DOCTYPE html>
+<html>
+    <head>
+        <title Sayfam>
+    </head>
+    <body>
+        <p>Selam</p>
+    </body>
+</html>
+~~~
+=4
+sure: 60
+=====
+      =====
+# Temel - Ünite Değerlendirme
+id: html-13
+dil: html
+unite: Temel
+---
+coktan: HTML nedir?
++ Web sayfalarının temelini oluşturan dil
+- Konuşulan bir dil
+- En popüler yazılım dili
+---
+coktan: HTML ne anlama gelir?
++ HyperText Markup Language
+- Hand-Made Mash Language
+- High Tier Mess Language
+---
+dogruyanlis: HTML etiketlerden oluşur.
+=doğru
+---
+dogruyanlis: En büyük ve ana başlık {{<h6>}}dır.
+=yanlış
+---
+kod: Ana başlık olarak “Benim Sayfam”,alt başlıklar olarak “Okuduklarım” ve “İzlediklerim” yapın.
+~~~baslangic
+<h1></h1>
+<h2></h2>
+<h2></h2>
+~~~
+~~~cevap
+<h1>Benim Sayfam</h1>
+<h2>Okuduklarım</h2>
+<h2>İzlediklerim</h2>
+~~~
+---
+coktan: İtalik için hangisi **kullanılamaz?**
+- {{<em>}}
+- {{<i>}}
++ {{<strong>}}
+---
+kod: Koddaki “kesinlikle” kelimesini kalın yap ({{<b>}} kullanma)
+~~~baslangic
+<p>Bu proje kesinlikle tutmaz.</p>
+~~~
+~~~cevap
+<p>Bu proje <strong>kesinlikle</strong> tutmaz.</p>
+~~~
+---
+dogruyanlis: HTML içindeki yorumlar kullanıcılara görünür.
+=yanlış
+---
+coktan: {{<br>}} ne için kullanılır?
+- boşluk bırakmak için
+- yazı rengini değiştirmek için
++ satır sonu bırakmak için
+---
+kod: Tarayıcının dosyayı html olarak tanıması için kodun başına ekleme yap.
+~~~baslangic
+<!--- bunun altına --->
+
+~~~
+~~~cevap
+<!--- bunun altına --->
+<!DOCTYPE html>
+~~~
+=====
+      # Bağlantılı Metin
+id: html-8
+dil: html
+unite: Metin ve Biçimlendirme
+---
+bilgi: Paragraf ve Alt başlıklar ile ana başlıkları öğrenmiştik, şimdi bu metinlerin diğer çeşitlerine bakacağız.{{<a>}} etiketinden başlayalım. Bu etiket, tıklandığında bir bağlantıya yönlendirir.İçine istediğimizi yazabiliriz.
+---
+bilgi: a etiketine bağlantı yerleştirmek için şöyle yaparız:
+~~~html
+<a href="BAĞLANTI BURAYA">Siteye Git</a>
+<!--- yazı ne olmasını isterseniz iki etiketin arasına yazabilirsiniz. --->
+~~~
+---
+yanlis-satir: Hatalı olan satırı bul.
+~~~html
+<title>Mağazamız</title>
+<h1>Mağaza bağlantımız</h1>
+<a link="magazamiz.com">tıkla</a>
+~~~
+=3
+---
+kod: Kullanıcıyı arama yapmak için google.com’a yönlendir.
+~~~baslangic
+<p>Arama yapmak istiyorsan aşağıya tıklayabilirsin.</p>
+<a ???="https://www.google.com">Tıkla</a>
+~~~
+~~~cevap
+<p>Arama yapmak istiyorsan aşağıya tıklayabilirsin.</p>
+<a href="https://www.google.com">Tıkla</a>
+~~~
+=====
+      # Listeler
+id: html-9
+dil: html
+unite: Metin ve Biçimlendirme
+---
+bilgi: Sırasız listelemeyi ne için kullanırız? Bir alışveriş listesi, ihtiyaç listesi... Sırasız listelemeyi yapmak için {{<ul>}} etiketi arasına {{<li>}} etiketi ile maddeler yazarız.Maddelerin başına bir nokta eklenir.
+~~~html
+<ul>
+    <li>Elma</li>
+    <li>Armut</li>
+    <li>Portakal</li>
+</ul>
+~~~
+---
+coktan: Sırasız listeleme ne işimize yarar?
++ Alışveriş listesi yapmak için
+- Ders programı için
+- İşimize yaradığı yer olmaz
+aciklama: Sırasız listeleme numaralandırma olmadan liste oluşturma anlamını taşır.
+---
+coktan: li etiketi ne işe yarar?
+- yazı eklemeye
++ listeye madde eklemeye
+- liste oluşturmaya
+---
+bilgi: Sıralı listeleme sırasız listeleme ile aynı mantıkla çalışır, ama {{<ul>}} yerine {{<ol>}} gelir.
+~~~html
+<h2>Bugünün Programı</h2>
+<ol>
+    <li>Ders çalış</li>
+    <li>Egzersiz yap</li>
+    <li>Kitap oku</li>
+    <li>Uyu</li>
+</ol>
+~~~
+---
+kod: Verilen sırasız listeyi sıralı listeye çevirin.
+~~~baslangic
+<h2>Çalışma Programı</h2>
+<ul>
+    <li>Türkçe | 20 soru</li>
+    <li>Fen Bilimleri | 30 soru</li>
+    <li>İngilizce | 15 soru</li>
+</ul>
+~~~
+~~~cevap
+<h2>Çalışma Programı</h2>
+<ol>
+    <li>Türkçe | 20 soru</li>
+    <li>Fen Bilimleri | 30 soru</li>
+    <li>İngilizce | 15 soru</li>
+</ol>
+~~~
+=====
+      # Tablolar
+id: html-10
+dil: html
+unite: Metin ve Biçimlendirme
+---
+bilgi: Tablo oluşturmak için {{<table>}} etiketini kullanacağız. Tablonun bütün özellikleri bunun içinde olacak.Tabloya satır eklemek için ise {{<tr>}} etiketini kullanırız.
+---
+coktan: Tablolar ne işimize yarar?
+- Resim eklemeye
++ Ders programı hazırlamaya
+- Sınıf listesi hazırlamaya
+---
+bilgi: {{<td>}} ile satıra normal bir hücre ekleriz,{{<th>}} ise başlık hücresi oluşturur.Bunlar {{<tr>}} etiketinin içine girer.
+=====
+      # Görseller
+id: html-11
+dil: html
+unite: Metin ve Biçimlendirme
+---
+bilgi: Sitemizi süslemek veya bir şeyi tanıtmak için görselleri kullanabiliriz. Bu derste detaylıca görsel eklemeyi öğreneceksiniz.
+---
+bilgi: Sayfaya görsel eklemek için bir URL veya görsel dosyasının adı gerekir; ama bu ikinci yöntem için görselin dosyaların arasında bulunması gerekir.
+---
+bilgi: Sayfaya görsel eklemek için {{<img>}} etiketi kullanacağız. Bir kapanış etiketi yok,aman hataya düşme! Aşağıda verilen koddaki gibi görsel ekleyebilirsin.
+~~~html
+<img src="gorsel.png">
+~~~
+---
+kod: Kodda verilmeyen yeri düzeltin ve {{cicekler.png}} dosyasını ekleyin.
+~~~baslangic
+<??? src="">
+~~~
+~~~cevap
+<img src="cicekler.png">
+~~~
+=====
+      # İç İçe Listeler
+id: html-12
+dil: html
+unite: Metin ve Biçimlendirme
+---
+bilgi: {{<li>}} etiketinin içine sub-section olarak bir liste daha yapabiliriz.İşte bir örnek:
+~~~html
+<ul>
+    <li>Madde 1
+    <ol>
+        <li>Alt Madde</li>
+        <li>Alt Madde</li>
+    </ol>
+    </li>
+</ul>
+~~~
+---
+kod: Verilen sıralı ihtiyaç listesini sırasız yap.Kodu Çalıştır tuşu ile alt madde sistemini inceleyebilirsin.
+~~~baslangic
+<ol>
+    <li>Meyve
+    <ol>
+        <li>Elma</li>
+        <li>Portakal</li>
+        <li>Armut</li>
+    </ol>
+    </li>
+    <li>Sebze
+    <ol>
+        <li>Havuç</li>
+        <li>Brokoli</li>
+    </ol>
+    </li>
+</ol>
+~~~
+~~~cevap
+<ul>
+    <li>Meyve
+    <ul>
+        <li>Elma</li>
+        <li>Portakal</li>
+        <li>Armut</li>
+    </ul>
+    </li>
+    <li>Sebze
+    <ul>
+        <li>Havuç</li>
+        <li>Brokoli</li>
+    </ul>
+    </li>
+</ul>
+~~~
+=====
+      # Metin ve Biçimlendirme - Ünite Challenge
+id: html-ch2
+dil: html
+unite: Metin ve Biçimlendirme
+---
+yanlis-satir: Yanlış olan satırı bul.
+~~~html
+<h2>Bağlantılar</h2>
+<a href:"https://www.youtube.com">YouTube</a>
+<p>YouTube’u ziyaret et</p>
+~~~
+=2
+sure: 35
+---
+kod: Verilen maddelerle bir sıralı liste yap. {{1.Odanı temizle 2.Ödevini yap 3.Yemek ye}}
+~~~cevap
+<ol>
+    <li>Odanı temizle</li>
+    <li>Ödevini yap</li>
+    <li>Yemek ye</li>
+</ol>
+~~~
+sure: 100
+---
+coktan: Sırasız listede hangi etiket kullanılır?
+- {{<br>}}
+- {{<ol>}}
++ {{<ul>}}
+sure: 40
+---
+dogruyanlis: {{<img src="doga.jpg">}} doğru bir koddur.
+=doğru
+sure: 30
+---
+kod: {{renkler.png}}’yi gösteren bir görsel ekle.
+~~~cevap
+<img src="renkler.png">
+~~~
+sure: 75
+---
+kod: {{https://google.com}} adresine yönlendiren {{Arama yap}} başlıklı tıklanabilir bağlantı yap.
+~~~baslangic
+<a></a>
+~~~
+~~~cevap
+<a href="https://google.com">Arama yap</a>
+~~~
+sure: 80
+=====
+      # Metin ve Biçimlendirme - Ünite Değerlendirme
+id: html-14
+dil: html
+unite: Metin ve Biçimlendirme
+---
+bilgi: Eğer hazır değilsen önceki derslere tekrar göz atabilirsin, hadi başlayalım!
+---
+kod: Aşağıdaki editöre bağlantılı bir metin yaz.Bağlantısı “https://youtube.com” olsun.Yazı da “Video İzle” olsun.Yazım hataları ve boşluklar yanlış değerlendirilebilir.
+~~~baslangic
+<!--- bunun altına yaz, bunu silme --->
+
+~~~
+~~~cevap
+<!--- bunun altına yaz, bunu silme --->
+<a href="https://youtube.com">Video İzle</a>
+~~~
+---
+kod: “Uyan” “Kahvaltı yap” “Dersine çalış” şeklinde sıralı bir liste yapalım.
+~~~baslangic
+<h1>Günlük Planım</h1>
+
+~~~
+~~~cevap
+<h1>Günlük Planım</h1>
+<ol>
+    <li>Uyan</li>
+    <li>Kahvaltı yap</li>
+    <li>Dersine çalış</li>
+</ol>
+~~~
+---
+coktan: Sırasız liste ne işimize yarar?
++ İhtiyaç Listesi
+- Ders Programı
+- Günlük Program
+---
+bilgi: İyi gidiyorsun!
+---
+coktan: Tablo oluşturmak için hangi etiket kullanılır?
+- {{<tablo>}}
+- {{<tab>}}
++ {{<table>}}
+aciklama: Tablo oluştururken {{<table>}} kullanırız.
+---
+dogruyanlis: Sayfaya görsel eklemek için {{<image>}} kullanırız.
+=yanlış
+aciklama: Sayfaya görsel eklemek için {{<img>}} kullanılır.
+---
+bilgi: Tebrikler!
+=====
+      # HTML'de Etkileşim
+id: html-15
+dil: html
+unite: Sistemler ve Kodlama
+---
+bilgi: HTML’de etkileşim için ilk etiketimiz {{<a>}} etiketiydi. Ama şimdi bunun daha gelişmiş türünü göreceksiniz, {{<button>}}!
+---
+bilgi: HTML’de butonlar için etkileşim JavaScript ile yazılır.Bunu JS kursunda öğreneceğiz.Aşağıdaki şekilde:
+~~~html
+<button onclick="JavaScript">Selam!</button>
+~~~
+---
+kod: JavaScript kodu olmadan üzerinde “Selam” yazan bir buton yap.
+~~~baslangic
+<button></button>
+~~~
+~~~cevap
+<button>Selam</button>
+~~~
+---
+yanlis-satir: Hatalı satırı bul.
+~~~html
+<h1>Hoşgeldin</h1>
+<p>Merhaba de!</p>
+<button merhaba!></button>
+~~~
+=3
+---
+bilgi: HTML içinde JS ve CSS de barındırabilir. {{style}} butonlarda CSS, {{onclick}} butonlarda JS için kullanılır.Aşağıdaki örneği çalıştırmayı deneyin.
+~~~html
+<!--- JS ve CSS kursunu ziyaret etmeyi unutma! --->
+<button style="color: white; background-color: orange;" onclick="navigator.clipboard.writeText('Selam!')">Merhaba de!</button>
+~~~
+---
+coktan: Buton içinde JS eklemek için ne kullanılır?
++ onclick=
+- js=
+- style=
+---
+dogruyanlis: Buton içinde hiçbir dil kullanılamaz.
+=yanlış
+=====
+      # iFrame Oluşturma
+id: html-16
+dil: html
+unite: Sistemler ve Kodlama
+---
+bilgi: iframe’ler uygulamanın içinde başka bir web sitesini görüntüleyebilmemizi sağlar. Yalnız tüm siteler iframe desteklemez; google, youtube gibi. iframe oluşturmak için {{<iframe>}} etiketini kullanırız, URL ise src içine girer.
+~~~html
+<iframe src="https://placehold.co/400x700?text=Bu+bir+iFrame"></iframe>
+~~~
+---
+bilgi: iframe içindeki src “source” ingilizce kelimesi olarak “içerik” anlamını taşır.
+---
+coktan: iframe nedir?
++ başka sayfaları sayfamızın içinde gösteren araç
+- animasyon oynatmaya yarayan araç
+- yazılım dili
+---
+yanlis-satir: Yanlış olab satırı bul.
+~~~html
+<h1>Benim Sitem</h1>
+<p>Kendi oluşturduğum web sitesi<p>
+ <iframe src="https://iloveorangesyum.netlify.app"></iframe>
+~~~
+=2
+---
+kod: aşağıya {{https://google.com}} gösteren bir iframe kodu yaz.
+~~~baslangic
+
+~~~
+~~~cevap
+<iframe src="https://google.com"></iframe>
+~~~
+=====
+      # Öznitelikler
+id: html-17
+dil: html
+unite: Sistemler ve Kodlama
+---
+bilgi: HTML’de öznitelikler başlangıç etiketinin içine gelir. Şu şekilde görünür:
+~~~html
+<p öznitelik="içerik">selam</p>
+~~~
+Öznitelikler, cismin davranışını ve biçimini şekillendirir.
+---
+Görsel Öznitelikleri
+Görsellerde {{src}} özniteliğini zaten öğrendik, şimdi eğer resim yüklenmezse gösterilecek alternatif metni öğreneceğiz. Aşağıdaki kodu inceleyin.
+~~~html
+<img src="selfie.jpg" alt="Alternatif metin">
+~~~
+---
+coktan: Öznitelikler ne işe yarar?
+- Cisme isim vermeye 
+- Cismi hareket ettirmeye
++ Cismin özelliklerini şekillendirmeye
+---
+kod: Eğer {{gorsel.png}} dosyası yüklenmezse kullanıcıya alternatif metin olarak {{Doğanın güzel bir resmi}} görüntülensin.
+~~~baslangic
+<img src="">
+~~~
+~~~cevap
+<img src="gorsel.png" alt="Doğanın güzel bir resmi">
+~~~
+---
+bilgi: Eğer hatırlıyorsanız {{<a>}} etiketinin bağlantılar için {{href}} adlı özniteliği vardı. iFrame özelliğinin de {{src}} özniteliği vardı. İşte bunlar özniteliklerin davranışları etkilediğine birer örnek!
+=====
+      # Bağlantıyı Yeni Sekmede Aç
+id: html-18
+dil: html
+unite: Sistemler ve Kodlama
+---
+bilgi: Bir URL bağlantısını mevcut değil de yeni sekmede açmanın bir yolu olduğunu biliyor muydunuz?
+{{<a>}} etiketi içindeki {{target}} özniteliğine {{_blank}} değerini verip görün!
+~~~html
+<a href="https://example.com" target="_blank">Yeni Sekmede Aç</a>
+~~~
+---
+yanlis-satir: Yanlış satırı işaretle
+~~~html
+<a target="blank">https://google.com</a>
+<img src="gorsel.png" alt="Bir kuş resmi">
+<p>Google’da Arat</p>
+~~~
+=1
+---
+dogruyanlis: {{target}} özniteliği fonksiyonun rengini belirler
+=yanlış
+---
+kod: {{https://youtube.com}} adresini {{Yeni Sekme}} yazısıyla göster ve yeni sekmede aç
+~~~cevap
+<a href="https://youtube.com" target="_blank">Yeni Sekme</a>
+~~~
+=====
+      # Sayfada Düzen
+id: html-19
+dil: html
+unite: Sistemler ve Kodlama
+---
+bilgi: Sayfada düzen kurmak ve sayfayı bölümlere ayırmak için {{<div>}} etiketini kullanırız. {{<body>}} etiketini bir okul, {{<div>}} etiketini bir sınıf, sayfanın içeriğindeki etiketleri ise öğrenciler olarak örnek verebiliriz.
+---
+bilgi: {{<div>}} etiketi kapanış etiketi gerektirir.Aşağıda örnek kullanımına göz atabilirsin.
+~~~html
+<div>
+    <h2>Hakkımda</h2>
+    <p>Yaşadığım ülke: Türkiye, Bildiğim diller: Almanca,Türkçe,Rusça.</p>
+</div>
+<div>
+    <h2>Galeri</h2>
+    <p>Benim fotoğraf ve selfielerim</p>
+    <img src="selfie.png">
+</div>
+~~~
+---
+coktan: {{<div>}} etiketi ne için kullanılır?
++ Sayfayı bölümlere ayırmak için
+- Görsel eklemek için
+- Sayfaya efekt uygulamak için
+---
+dogruyanlis: {{<div>}} kapanış etiketi gerektirir ve bölüm içeriği iki etiketin arasına girer.
+=doğru
+---
+kod: Sayfaya {{<div>}} etiketi ile bir bölüm ekle ve {{Biyografi}} diye bir ana başlık koy.
+~~~cevap
+<div>
+    <h1>Biyografi</h1>
+</div>
+~~~
+ipucu: div etiketinin içine ana başlığı koymayı dene.
+=====
+      # Satır içi Span
+id: html-20
+dil: html
+unite: Sistemler ve Kodlama
+---
+bilgi: Sadece bir paragrafın tamamını değil bir kısmının özelliklerini etkileyen bir kısım yapmak için {{<span>}} etiketini kullanırız. Bu etiketin de çoğu gibi kapanış etiketi vardır ve öznitelikler her etikette olduğu gibi kullanılabilir.
+---
+kod: {{aşağı}} sözcüğünü span içine al.
+~~~baslangic
+<p>Aşağı bölümde bazı HTML öznitelikleri yer alıyor.</p>
+~~~
+~~~cevap
+<p><span>Aşağı</span> bölümde bazı HTML öznitelikleri yer alıyor.</p>
+~~~
+aciklama: span etiketi başka etiketlerin içine girebilir!
+ipucu: Sözcüğü span etiketinin içine al.
+=====
+      # Anlamsal Etiketler
+id: html-21
+dil: html
+unite: Sistemler ve Kodlama
+---
+bilgi: **Bazı Anlamsal Etiketler
+{{<header>}}: Üstte bulunan (body içinde) sayfayı tanıtan içerik
+{{<nav>}}: Sayfa içinde gezinme düğmelerini koyabileceğin bir bölüm
+{{<main>}}: Sayfanın ana içeriğinin bulunduğu bölüm (parçalara ayrılmış başlıklar ve paragraflar vb.)
+{{<article>}}: Eğer blog veya benzeri bir şey üstünde çalışıyorsan bunu bir yazı varsayalım.{{<h2>}} ve {{<p>}} gibi etiketleri içine alabilirsin.
+{{<section>}}: Sayfanı bölümlere ayırmak için kullanabilirsin.
+{{<footer>}}: Genellikle en altlarda bulunur, telif hakkı vb. belirtmek için koyabilirsin.**
+Örnek kodu incele:
+~~~html
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ahmet’in Blog Sayfası</title>
+    </head>
+    <body>
+        <nav>
+            <ul>
+            <li><a>Anasayfa</a></li>
+            <li><a>Hakkımda</a></li>
+            </ul>
+        </nav>
+        <main>
+            <section id="anasayfa">
+                <article>
+                    <h2>Anasayfa</h2>
+                    <p>Ahmet’in blog sayfasına hoşgeldin.</p>
+                </article>
+            </section>
+            <section id="hakkimda">
+                <article>
+                <h2>Merhaba</h2>
+                <p>Bu benim sayfam</p>
+                </article>
+            </section>
+            <footer>
+                <p>© 2026</p>
+            </footer>
+        </main>
+    </body>
+</html>
+~~~
+=====
+      # Anlamsal Etiketler - Test
+id: html-22
+dil: html
+unite: Sistemler ve Kodlama
+---
+coktan: Sayfa içinde gezinme düğmeleri hangi etiketin içine girer?
+- {{<main>}}
++ {{<nav>}}
+- {{<a>}}
+---
+coktan: {{<article>}} etiketinin görevi nedir?
++ Sayfa içinde bir blog yazısı oluşturur
+- Sayfadaki tüm blog yazılarını bir arada toplar
+- Sayfa düzenini oluşturur
+---
+dogruyanlis: Sayfanın ana içeriği {{<header>}} içine girer.
+=yanlış
+---
+kod: {{Merhaba}} başlığı ve {{Sayfama hoşgeldin}} paragrafı ile bir blog yazısının temelini oluşturun.
+~~~cevap
+<article>
+    <h1>Merhaba</h1>
+    <p>Sayfama hoşgeldin</p>
+</article>
+~~~
+ipucu: Başlık için en büyük başlığı kullan ve yazı için {{<article>}} kullanmayı dene.
+=====
+      # Sistemler ve Kodlama - Ünite Challenge
+id: html-ch3
+dil: html
+unite: Sistemler ve Kodlama
+---
+bilgi: Hazır mısın?
+sure: 30
+---
+coktan: Hangi etiket sayfanın ana içeriğini içinde barındırır?
+- {{<div>}}
+- {{<nav>}}
++ {{<main>}}
+sure: 40
+---
+dogruyanlis: {{<div>}} etiketi sadece boşluk bırakmak içindir, kapanış etiketi yoktur
+=yanlış
+sure: 35
+---
+yanlis-satir: Yanlış satırı işaretle.
+~~~html
+<div id="feed">
+    <article>
+        <h2>Hello!</h2>
+        <p>This is my first blog.</p>
+    </artcile>
+</div>
+~~~
+=5
+sure: 50
+---
+kod: {{https://wikipedia.org}} adresini gösteren bir iframe kodu yazın.
+~~~cevap
+<iframe src="https://wikipedia.org"></iframe>
+~~~
+sure: 100
+=====
+      # Sistemler ve Kodlama - Ünite Değerlendirme
+id: html-23
+dil: html
+unite: Sistemler ve Kodlama
+=====
+# CSS’nin Temel Yapısı
+id: css-1
+dil: css
+unite: Temel Yapı
+---
+bilgi: test
+=====
+# JavaScript nedir?
+id: js-1
+dil: js
+unite: Başlangıç
+---
+bilgi: test
+=====
+      # SQL nedir?
+id: sql-1
+dil: sql
+unite: SQL ve Veriler
+---
+bilgi: test
+=====
+# Oyunların Temel Dili
+id: py-1
+dil: py
+unite: Temeller
+---
+bilgi: test
+=====
+# Basit Oyun Geliştirme
+id: lua-1
+dil: lua
+unite: Başlangıç
+---
+bilgi: test
+    </script>
+    <script type="text/plain" id="qa">soru: HTML nedir? | HTML ne demek | HTML | XHTML
+cevap: HTML, web sayfalarının iskeletidir. Etiketlerle yazılır.
+===
+soru: Paragraf nasıl yapılır? | p etiketi ne işe yarar | <p>
+cevap: Paragraf için {{<p>}} etiketi kullanılır. İçeriği iki etiketin arasına yazarsın. Paragraflar kapanış etiketi kullanır.
+===
+soru: Liste nasıl yapılır? | sırasız liste | sıralı liste | liste | <ul> | <li> | <ol>
+cevap: Sırasız liste için {{<ul>}}, her madde için {{<li>}} kullanılır. Sıralı liste için <ol> kullanılır ve madde ekleme aynı sistemle çalışır. Unutma, hepsinin kapanış etiketi var.
+===
+soru: JS | JavaScript | onclick
+cevap: JavaScript öğrenmek istiyorsan kursunu ziyaret et, bana da sorabilirsin! Biliyor muydun, HTML etiketlerinin içindeki {{onclick}} bile JavaScript kullanır!
+===
+soru: tablo | table | <table>
+cevap: Tablo oluşturmak için {{<table>}} kullanıyoruz, örnekler için Metin ve Biçimlendirme ünitesine bir göz at derim!
+===
+soru: MiniCoder | Coder | Mini | Ai | Yz | Yapay zeka
+cevap: Evet, buradayım 😄! Sormak istediğin bir şey var mı? Eğer istersen sorularını araştırabiliriz.
+===
+soru: SQL | Veri | Veritabanı | Sosyal
+cevap: Sosyallik ve kullanıcılar arası etkileşim için SQL ve HTML sana yardımcı olabilir. Veritabanları kursuna da istersen bir göz at. 👀
+===
+      soru: stil | css | tasarım | görünüm | tema | body
+cevap: Eğer sayfanın görünümünü ve tasarımını güzelleştirmek istersen CSS kursuna göz at bence. 🎨 CSS öğrenmesi kolay bir dil, hemen kaparsın sen! Ben sana inanıyorum.
+===
+soru: streak | seri | ateş | tekrar
+cevap: Serini ve tekrarını düzenli yap ve bildiğin dilleri pekiştirmiş ol! Çok iyi değil mi? 😁 Bu arada lütfen bugün serini yap.
+===
+soru: hayır | olmaz | neden | niçin
+cevap: Peki, anlıyorum. Başka sormak istediğin bir şey var mı?
+===
+soru: evet | hadi | başla | kodla | yap | kabul | tabii
+cevap: Tamam, hemen başlıyorum! O sırada sen de derslerini yapmaya devam edebilirsin.😉
+===
+soru: test | quiz | değerlendirme | ölçüm
+cevap: Tamam, sana birinci üniteden bir quiz oluşturdum. Çözmeye başla 👾!
+1. DOCTYPE ne işe yarar
+2. Kalın metin yapmak için iki yol
+3. Paragraf nasıl yapılır
+4. Satır sonu için hangi etiket kullanılır
+===
+soru: py | python | phyton | oyun
+cevap: Oyun yapmak için sana en iyi olarak python öğrenmeni öneririm! Kursu ziyaret edebilirsin, ya da bana sorabilirsin!
+===
+soru: lua | roblox | motor
+cevap: Roblox oyunları geliştirmek için lua bilmen gerekir, istersen beraber öğrenelim; ne dersin? Bana istediğini sor, beraber oyunumuzu yapalım!
+    </script>
+    <script>
+var BT=String.fromCharCode(96),FENCE=BT+BT+BT;
+const TR={html:{n:"HTML",c:"#ff6b1a",i:"🌐"},css:{n:"CSS",c:"#2d9cdb",i:"🎨"},js:{n:"JavaScript",c:"#d99a00",i:"⚡"},sql:{n:"SQL",c:"#7c5cff",i:"🔎"},py:{n:"Python",c:"#1fa56f",i:"🎮"},lua:{n:"Lua",c:"#000faa",i:"🐬"}};
+const $=s=>document.querySelector(s),qa=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RX_BT=new RegExp(BT+"([^"+BT+"]+)"+BT,"g");
+const fmt=s=>esc(s).replace(RX_BT,"<code>$1</code>").replace(/\{\{(.+?)\}\}/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
+const st={g(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const dayStr=o=>{const d=new Date(Date.now()+o*864e5);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let S=st.g("oh_s",null)||{xp:0,streak:0,last:"",done:{},ans:0,ok:0,days:{}};
+const LS=$("#seed").textContent.split(/\n=====\n/).map(s=>({src:s.trim()}));
+const streakNow=()=>S.adminInfiniteStreak?999999:
+S.last==dayStr(0)||S.last==dayStr(-1)||(S.last==dayStr(-2)&&(S.shield||0)>0)?S.streak:0;
+const toast=m=>{const t=document.createElement("div");t.id="toast";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2000)};
+      const TYPES={bilgi:"bilgi",coktan:"coktan",dogruyanlis:"dogruyanlis","yanlis-satir":"yanlis",kod:"kod"};
+const isF=tl=>tl.startsWith(FENCE)||tl.startsWith("~~~");
+
+function parse(src){
+ const parts=src.split(/^\s*---\s*$/m),head=parts.shift(),L={title:"Adsız ders",dil:"html",unite:"Genel",ex:[],warn:[]};
+ head.split("\n").forEach(l=>{let m;if(m=l.match(/^#\s*(.+)/))L.title=m[1].trim();else if(m=l.match(/^dil:\s*(\S+)/i))L.dil=m[1].toLowerCase();else if(m=l.match(/^unite:\s*(.+)/i))L.unite=m[1].trim();else if(m=l.match(/^id:\s*(\S+)/i))L.id=m[1];else if(/^challenge:/i.test(l))L.ch=true});
+ if(!TR[L.dil]){L.warn.push("Bilinmeyen dil: "+L.dil);L.dil="html"}
+ parts.forEach((p,n)=>{
+  const ln=p.trim().split("\n"),m=ln[0].match(/^([a-z-]+):\s*(.*)$/i);
+  if(!m||!TYPES[m[1].toLowerCase()]){if(p.trim())L.warn.push("Alıştırma "+(n+1)+": Yüklenemedi, muhtemelen bu türde alıştırma mevcut değil.");return}
+   const t=TYPES[m[1].toLowerCase()],e={t:t,q:m[2],desc:[],codes:[],opts:[],must:[],rx:[],ans:"",hint:"",exp:""};
+  let f=null,buf=[];
+  ln.slice(1).forEach(l=>{
+   const tl=l.trim();
+   if(f!==null){if(isF(tl)){e.codes.push({label:f,code:buf.join("\n")});f=null}else buf.push(l);return}
+   if(isF(tl)){f=tl.slice(3).trim().toLowerCase();buf=[];return}
+   let x;
+      if(x=l.match(/^(video|sure):\s*(.+)/i)){if(x[1].toLowerCase()=="video")e.video=x[2].trim();else e.time=parseInt(x[2])||0;return}
+   if(t=="bilgi"){if(tl)e.desc.push(l)}
+   else if(t=="coktan"&&(x=l.match(/^([+-])\s+(.+)/)))e.opts.push({t:x[2],c:x[1]=="+"});
+   else if(x=l.match(/^=\s*(.+)/))e.ans=x[1].trim();
+   else if(x=l.match(/^(icerir|regex|ipucu|aciklama):\s*(.+)/i)){const k=x[1].toLowerCase();if(k=="icerir")e.must.push(x[2].trim());else if(k=="regex")e.rx.push(x[2].trim());else if(k=="ipucu")e.hint=x[2];else e.exp=x[2]}
+   else if(tl)e.desc.push(l)});
+  if(f!==null)e.codes.push({label:f,code:buf.join("\n")});
+  L.ex.push(e)});
+ return L}
+      const lessons=()=>LS.map((l,i)=>{const p=parse(l.src);p.id=p.id||"s"+i;return p});
+
+let V="learn";
+const ADMIN_KEY = "2736554633009784";
+const PASS={
+ id:"kis-2026",
+ title:"❄️ Kış Festivali",
+ endDate:"2027-01-15",
+ levels:[
+ {level:1,type:"coin",coin:200},
+ {level:2,type:"coin",coin:100},
+ {level:3,type:"coin",coin:300},
+ {level:4,type:"coin",coin:500},
+ {level:5,type:"coin",coin:900},
+ {level:6,type:"theme",themeId:"winter"}
+ ]
+};
+const PASS_THEMES={
+ winter:{name:"❄️ Kar Festivali",bg:"#e8f8ff",card:"#ffffff",ink:"#17415b",mute:"#63869b",line:"#b9e3f2",or:"#37a8dc"}
+};
+      function passData(){S.passXPById=S.passXPById||{};S.passClaims=S.passClaims||{};S.ownedThemes=S.ownedThemes||[];S.passXPById[PASS.id]=S.passXPById[PASS.id]||0;S.passClaims[PASS.id]=S.passClaims[PASS.id]||{}}
+function passXP(){passData();return S.passXPById[PASS.id]}
+function passMax(){return Math.max(0,...PASS.levels.map(x=>Number(x.level)||0))}
+function passLevel(){return Math.min(passMax(),Math.floor(passXP()/200))}
+function passActive(){return !PASS.endDate||dayStr(0)<=PASS.endDate}
+      function passAddXP(v){passData();S.passXPById[PASS.id]+=v}
+function passClaim(level){passData();if(!passActive()){toast("⏳ Bu sezon artık aktif değil.");return}const r=PASS.levels.find(x=>x.level===level);if(!r||passLevel()<level)return;if(S.passClaims[PASS.id][level]){toast("Bu ödülü zaten aldın!");return}if(r.type==="theme"&&S.ownedThemes.includes(String(r.themeId))){toast("Bu temaya zaten sahipsin!");return}if(r.type==="coin"){S.orangCoin=(S.orangCoin||0)+Number(r.coin||0);toast("🪙 "+r.coin+" OrangCoin kazandın!")}else if(r.type==="theme"){S.ownedThemes.push(String(r.themeId));toast("🎨 Yeni tema kazandın!")}else{toast("Tanımsız ödül türü!");return}S.passClaims[PASS.id][level]=true;st.s("oh_s",S);render()}
+function applyPassTheme(id){passData();id=String(id);if(id==="default"){S.equippedTheme="default";document.documentElement.removeAttribute("data-xmas");document.documentElement.style.cssText="";st.s("oh_s",S);return}const t=PASS_THEMES[id];if(!t||!S.ownedThemes.includes(id)){toast("Bu temaya sahip değilsin!");return}S.equippedTheme=id;document.documentElement.dataset.xmas="1";Object.entries({bg:t.bg,card:t.card,ink:t.ink,mute:t.mute,line:t.line,or:t.or}).forEach(([k,v])=>document.documentElement.style.setProperty("--"+k,v));st.s("oh_s",S);toast("🎨 Tema uygulandı!");render()}
+function passThemeHtml(){passData();return '<h3>🎨 Temalarım</h3><div class="themegrid"><div class="themeitem '+(S.equippedTheme==="default"?"active":"")+'">🍊<br><b>Orijinal Tema</b><br><button class="ghost" onclick="applyPassTheme(\'default\')">Kullan</button></div>'+S.ownedThemes.map(id=>{const t=PASS_THEMES[id];return t?'<div class="themeitem '+(S.equippedTheme===id?"active":"")+'">❄️<br><b>'+esc(t.name)+'</b><br><button class="ghost" onclick="applyPassTheme(\''+esc(id)+'\')">Kullan</button></div>':''}).join("")+'</div>'}
+      function seasonPassHtml(){passData();const max=passMax(),xp=passXP(),lvl=passLevel(),claims=S.passClaims[PASS.id],expired=!passActive();return '<div class="passbox"><h2>🎟️ '+esc(PASS.title)+'</h2><p>Sezon ID: '+esc(PASS.id)+'</p><p>'+ (expired?'<b>⏳ Aktif Değil</b>':'<b>🟢 Aktif</b>')+'</p><p>📅 Bitiş: '+esc(PASS.endDate||"Belirtilmedi")+'</p><div class="row"><b>⭐ Seviye '+lvl+'/'+max+'</b><span class="coin">🪙 '+(S.orangCoin||0)+' OrangCoin</span></div><div class="pbar"><i style="width:'+(max?Math.min(100,(xp/(max*200))*100):0)+'%"></i></div><small>'+Math.min(xp,max*200)+' / '+(max*200)+' XP · Her seviye 200 XP</small></div><h3>🎁 Pass Ödülleri</h3>'+PASS.levels.slice().sort((a,b)=>a.level-b.level).map(r=>{const unlocked=lvl>=r.level,claimed=!!claims[r.level],owned=r.type==="theme"&&S.ownedThemes.includes(String(r.themeId));return '<div class="passlevel '+(claimed?'claimed':unlocked?'':'locked')+'"><b>🎖️ Seviye '+r.level+'</b><p class="passreward">'+(r.type==="coin"?'🪙 '+r.coin+' OrangCoin':'🎨 Tema: '+esc((PASS_THEMES[String(r.themeId)]||{}).name||r.themeId))+'</p><small class="mute">'+(claimed?'✅ Alındı':owned?'🎨 Bu temaya zaten sahipsin':unlocked?'🔓 Kilit açıldı':'🔒 '+(r.level*200)+' XP gerekli')+'</small><div class="row">'+(unlocked&&!claimed?'<button class="big" onclick="passClaim('+r.level+')" '+(expired?'disabled':'')+'>🎁 Ödülü Al</button>':'')+'</div></div>'}).join("")+(lvl>=max&&max>0?'<div class="rev"><div><b>🏆 Sezon bileti tamamlandı!</b><small>Tüm sezon seviyelerini bitirdin.</small></div>🎉</div>':'')+passThemeHtml()}
+      function passCardHtml(){passData();const max=passMax(),lvl=passLevel(),xp=passXP();return '<div class="passbox" onclick="go(\'pass\')" style="cursor:pointer"><h2>🎟️ '+esc(PASS.title)+'</h2><div class="row"><b>⭐ Seviye '+lvl+'/'+max+'</b><span class="coin">🪙 '+(S.orangCoin||0)+'</span></div><div class="pbar"><i style="width:'+(max?Math.min(100,xp/(max*200)*100):0)+'%"></i></div><small>Ödülleri görmek için dokun</small></div>'}
+function passPage(){$("#v").innerHTML='<button class="ghost" onclick="go(\'learn\')">← Dersler</button>'+seasonPassHtml()}
+function toggleXmas(){const x=document.documentElement.dataset.xmas!=="1";document.documentElement.dataset.xmas=x?"1":"0";st.s("oh_xmas",x);toast(x?"🎄 Yılbaşı teması açıldı!":"Yılbaşı teması kapatıldı!")}
+      function go(v){V=v;qa("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));render();$("#v").scrollTop=0}
+function render(){$("#hs").innerHTML='<b>🔥 '+(S.adminInfiniteStreak?'∞':streakNow())+'</b>'+
+(S.adminInfiniteShield?'<b>🛡️ ∞</b>':S.shield?'<b>🛡️ '+S.shield+'</b>':'')+'<b>⭐ '+S.xp+'</b><b onclick="mute()" style="cursor:pointer">'+(st.g("oh_mute",false)?"🔇":"🔊")+'</b>';      ({learn:home,stats:stats,pg:pg,notes:notes,ai:mini,pass:passPage})[V]()}
+const jump=k=>document.getElementById("sec-"+k).scrollIntoView({behavior:"smooth"});
+      function home(){
+ const all=lessons();
+ let h='<div class="chips">'+Object.keys(TR).map(k=>'<a onclick="jump(\''+k+'\')" style="--c:'+TR[k].c+'">'+TR[k].i+' '+TR[k].n+'</a>').join("")+'</div>';
+  const nx=all.find(l=>!S.done[l.id]);
+ h+='<input class="sq" placeholder="🔎 Ders ara…" oninput="srch(this.value)">';
+ if(nx)h+='<div class="rev"><div><b>▶ Kaldığın yer</b><small>'+esc(nx.title)+'</small></div><button class="big" onclick="play(\''+nx.id+'\')">Devam Et</button></div>';
+  h+=goalHtml();h+=passCardHtml();
+ for(const k in TR){
+  const a=all.filter(l=>l.dil==k),d=a.filter(l=>S.done[l.id]).length;let cur=false,u="",i=0;
+  h+='<section id="sec-'+k+'"><div class="ban" style="background:'+TR[k].c+'"><div><small>Bölüm</small><h2>'+TR[k].i+' '+TR[k].n+'</h2></div><b>'+d+'/'+a.length+'</b></div>';
+  if(a.length&&d==a.length)h+='<div class="rev"><div><b>🔁 Günlük Tekrar</b><small>'+(S.last==dayStr(0)?'✅ Bugünkü seri tamamlandı, istersen devam et':'🔥 Seriyi Canlı Tut')+'</small></div><button class="big" onclick="rev(\''+k+'\')">Başla</button></div>';
+    if(a.length&&d==a.length)h+='<div class="rev"><div><b>🎓 Sertifika</b><small>'+TR[k].n+' kursunu bitirdin!</small></div><button class="big" onclick="cert(\''+k+'\')">Gör</button></div>';
+    const wn=Object.keys(S.wrong||{}).filter(x=>a.some(l=>l.id==x.split("#")[0])).length;
+   if(wn)h+='<div class="rev"><div><b>📕 Hata Defteri</b><small>'+wn+' soru seni bekliyor</small></div><button class="big" onclick="mis(\''+k+'\')">Çöz</button></div>';
+  if(!a.length)h+='<div class="empty">Bu bölüme yakında dersler eklenecek.</div>';
+  a.forEach(l=>{
+   if(l.unite!==u){u=l.unite;i=0;h+='<div class="unit">'+esc(u)+'</div>'}
+   const dn=S.done[l.id],isCur=!dn&&!cur;if(isCur)cur=true;
+   h+='<div class="node" style="transform:translateX('+Math.round(Math.sin(i*1.3)*44)+'px)"><button style="--c:'+TR[k].c+'" class="'+(dn?"done":isCur?"cur":"")+(l.ch?" ch":"")+'" onclick="play(\''+l.id+'\')">'+(dn?"★":l.ch?(S.chf&&S.chf[l.id]==dayStr(0)?"⏳":"🏆"):"»")+'</button><span>'+esc(l.title)+(l.ch?'<br><small class="mute">⏱ 60 XP</small>':'')+'</span></div>';i++});
+  h+='</section>'}
+ $("#v").innerHTML=h}
+      function stats(){
+ const all=lessons(),dn=all.filter(l=>S.done[l.id]).length,acc=S.ans?Math.round(S.ok/S.ans*100):0;
+ const days=[...Array(7)].map((_,k)=>{const d=dayStr(k-6);return[d,S.days[d]||0]}),mx=Math.max(20,...days.map(x=>x[1]));
+ const chart=days.map(x=>'<div><i style="height:'+(x[1]/mx*100)+'%"></i><small>'+x[0].slice(8)+'</small></div>').join("");
+ const trk=Object.keys(TR).map(k=>{const a=all.filter(l=>l.dil==k),d=a.filter(l=>S.done[l.id]).length;return'<div class="trk"><span>'+TR[k].i+' '+TR[k].n+'</span><div class="pbar"><i style="width:'+(a.length?d/a.length*100:0)+'%;background:'+TR[k].c+'"></i></div><small>'+d+'/'+a.length+'</small></div>'}).join("");
+ $("#v").innerHTML='<h2 class="pt">📊 İstatistikler</h2>'+profHtml()
+ +'<div class="lvl"><b>Seviye '+(Math.floor(S.xp/100)+1)+'</b><div class="pbar"><i style="width:'+(S.xp%100)+'%"></i></div><small class="mute">'+(S.xp%100)+'/100 XP</small></div>'
+ +'<div class="grid"><div class="stat">🔥<b>'+streakNow()+'</b>Günlük Seri</div><div class="stat">⭐<b>'+S.xp+'</b>toplam XP</div><div class="stat">📚<b>'+dn+'/'+all.length+'</b>Tamamlanan Ders</div><div class="stat">🎯<b>'+acc+'%</b>Doğruluk Oranı</div></div>'
+ +'<h3>Son 7 gün (XP)</h3><div class="chart">'+chart+'</div>'+heatHtml()
++'<h3>Bölümler</h3>'+trk+achHtml()
++seasonPassHtml()+'<div class="row"><button class="ghost" onclick="toggleXmas()">🎄 Yılbaşı Temasını Aç/Kapat</button><button class="ghost" onclick="sure(this,rst)">İlerlemeyi Sıfırla</button></div>'}
+      function sure(b,fn){if(b.dataset.s){fn();return}b.dataset.s=1;const t=b.textContent;b.textContent="Emin misin?😐 Tekrar dokun.";setTimeout(()=>{b.textContent=t;delete b.dataset.s},3000)}
+function rst(){S={xp:0,streak:0,last:"",done:{},ans:0,ok:0,days:{}};st.s("oh_s",S);render()}
+
+function cpy(b){
+ const t=b.parentNode.querySelector("code").textContent,ok=()=>toast("📋 Panoya kopyalandı");
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>cpf(t,ok));else cpf(t,ok)}
+function cpf(t,ok){
+ const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();
+ try{document.execCommand("copy");ok()}catch(e){toast("Metin kopyalanamadı, tekrar dene.")}a.remove()}
+      /* Video */
+function ytSrc(s){const m=s.match(/(?:embed\/|v=|youtu\.be\/|shorts\/)([\w-]{11})/);return m?"https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0":""}
+/* MiniCoder */
+const STOP=new Set("ne nedir nasil mi mu bir ve ile icin bu su o da de ki ya bana soyle anlat hakkinda neden hangi var yok olur nasildir ise ama gibi".split(" "));
+function norm(s){return s.toLocaleLowerCase("tr").replace(/ı/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[^a-z0-9\s]/g," ")}
+function toks(s){return new Set(norm(s).split(/\s+/).filter(w=>w&&!STOP.has(w)).map(w=>w.length>4?w.slice(0,5):w))}
+function sim(a,b){if(!a.size||!b.size)return 0;let n=0;a.forEach(x=>{if(b.has(x))n++});return 2*n/(a.size+b.size)}
+      function qaDb(){
+ if(qaDb.c)return qaDb.c;const el=$("#qa");
+ return qaDb.c=(el?el.textContent:"").split(/\n===\n/).map(b=>{const m=b.match(/soru:\s*([\s\S]*?)\n\s*cevap:\s*([\s\S]*)/i);return m?{q:m[1].split("|").map(s=>s.trim()).filter(Boolean),a:m[2].trim()}:null}).filter(Boolean)}
+function lsFind(q){
+ const qs=toks(q);if(!qs.size)return null;let best=null,bs=0;
+ lessons().forEach(l=>{
+  const tt=toks(l.title+" "+l.unite),bd=toks(l.ex.map(e=>e.q+" "+e.desc.join(" ")+" "+e.opts.map(o=>o.t).join(" ")).join(" "));
+  let s=0;qs.forEach(w=>{if(tt.has(w))s+=2;else if(bd.has(w))s+=1});s/=qs.size*2;
+  if(s>bs){bs=s;best=l}});
+ return bs>=.5?best:null}
+let CH=[];
+const msgHtml=m=>'<div class="msg '+m.r+'">'+m.t+(m.l?'<button class="big" onclick="play(\''+m.l+'\')">Dersi aç</button>':'')+'</div>';
+      function mini(){
+ if(!CH.length)CH=[{r:"ai",t:"Merhaba! Ben MiniCoder 🤖 Kodlama hakkında bir şey sor. Cevabı bilmiyorsam sana uygun dersi bulurum."}];
+  const sug=qaDb().map(e=>e.q[Math.floor(Math.random()*e.q.length)]).sort(()=>Math.random()-.5).slice(0,3);
+ $("#v").innerHTML='<h2 class="pt">🤖 MiniCoder</h2><div id="chat">'+CH.map(msgHtml).join("")+'</div><div class="chips2">'+sug.map(s=>'<button class="ghost" onclick="ask(this.textContent)">'+esc(s)+'</button>').join("")+'</div><div class="cin2"><button class="ghost" onclick="rq()" title="Rastgele soru">🎲</button><input id="qi" class="sq" placeholder="Neyi merak ediyorsun?" onkeydown="if(event.key==\'Enter\')ask()"><button class="big" style="min-width:0;padding:10px 18px" onclick="ask()">➤</button></div>';
+ $("#v").scrollTop=$("#v").scrollHeight}
+ function rq(){
+ const db=qaDb();if(!db.length){toast("Üzgünüm, şu anda veritabanına ulaşamıyorum.");return}
+ const i=$("#qi");let q,n=0;
+ do{const e=db[Math.floor(Math.random()*db.length)];q=e.q[Math.floor(Math.random()*e.q.length)]}while(q==i.value&&++n<8);
+ i.value=q;i.focus()}
+function ask(q){
+ const i=$("#qi");q=(q||(i?i.value:"")).trim();if(!q)return;
+ CH.push({r:"me",t:esc(q)});mini();
+ setTimeout(()=>{
+  const qt=toks(q);let best=null,bs=0;
+  qaDb().forEach(e=>e.q.forEach(v=>{const s=sim(qt,toks(v));if(s>bs){bs=s;best=e}}));
+  let m;
+  if(best&&bs>=.5)m={r:"ai",t:fmt(best.a).replace(/\n/g,"<br>")};
+  else{const l=lsFind(q);m=l?{r:"ai",t:"Şu derse göz atabilirsin: <b>"+esc(l.title)+"</b> ("+TR[l.dil].n+")",l:l.id}:{r:"ai",t:"Üzgünüm, bunu anlayamadım 😅 Soruyu daha anlaşılır bir şekilde sorar mısın?"}}
+   CH.push(m);if(V=="ai"){mini();const x=$("#qi");if(x)x.focus()}},450)}
+/* Challenge süre sayacı */
+let TMR=null;
+function startTm(sec){
+ clearInterval(TMR);if(!sec)return;
+ const t0=Date.now(),box=document.createElement("div");box.className="tm";
+ box.innerHTML='<div class="pbar"><i style="width:100%"></i></div><b>'+sec+'</b>';
+ $("#pb").prepend(box);
+ TMR=setInterval(()=>{const r=Math.max(0,sec-(Date.now()-t0)/1000);box.querySelector("i").style.width=r/sec*100+"%";box.querySelector("b").textContent=Math.ceil(r);box.classList.toggle("low",r<=5);if(r<=0)chFail()},200)}
+function chFail(){
+ clearInterval(TMR);S.chf=S.chf||{};S.chf[P.L.id]=dayStr(0);st.s("oh_s",S);
+ $("#pb").innerHTML='<div class="fin"><div class="em">⏰</div><h1>Süre doldu!</h1><p class="mute">Challenge bitti. Yarın tekrar deneyebilirsin.</p></div>';
+ $("#ft").innerHTML='<button class="big" onclick="closePl()">Tamam</button>'}
+function srch(q){
+ q=q.trim().toLowerCase();
+ qa(".node").forEach(n=>{n.hidden=!!q&&!n.textContent.toLowerCase().includes(q)});
+ qa(".unit").forEach(u=>{let e=u.nextElementSibling,any=!q;while(e&&e.classList.contains("node")){if(!e.hidden)any=true;e=e.nextElementSibling}u.hidden=!any})}
+function cert(k){
+ const d=new Date(),dt=d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear(),o=document.createElement("div");
+ o.id="cert";
+ o.innerHTML='<div><div class="cbox" style="--c:'+TR[k].c+'"><div class="cin"><small>🍊 OrangHTML</small><h2>🎓 Başarı Sertifikası</h2><p>Bu belge,</p><h1>'+esc(S.name||"Öğrenci")+'</h1><p><b>'+TR[k].n+'</b> kursunu başarıyla tamamlamıştır.</p><small>'+dt+'</small></div></div><div class="row" style="justify-content:center"><button class="big" style="min-width:0" onclick="$(\'#cert\').remove()">Kapat</button></div></div>';
+ document.body.append(o)}
+      function notes(){
+ $("#v").innerHTML='<h2 class="pt">📝 Notlarım</h2><p class="mute">Öğrendiklerini buraya yaz, kendiliğinden kaydedilir.Kısacası senin için bir düşünme alanı.</p><textarea id="nt" spellcheck="false" style="min-height:320px;font-family:Nunito,system-ui;font-size:16px" oninput="st.s(\'oh_nt\',this.value)">'+esc(st.g("oh_nt",""))+'</textarea>'}
+function bkHtml(){
+ return '<h3>💾 Yedek</h3><p class="mute">İlerlemeni başka cihaza taşımak için kodu üret, orada yapıştırıp yükle.</p><textarea id="bk" spellcheck="false" style="min-height:70px"></textarea><div class="row"><button class="ghost" onclick="bkOut()">Yedek Kodu Üret</button><button class="ghost" onclick="bkIn()">Verileri Yükle</button></div>'}
+function bkOut(){$("#bk").value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("#bk").select()}
+      function bkIn(){
+ try{const o=JSON.parse(decodeURIComponent(escape(atob($("#bk").value.trim()))));if(typeof o.xp!="number"||!o.done)throw 0;S=o;st.s("oh_s",S);toast("Verilerin Yüklendi ✅");render()}catch(e){toast("Geçersiz Yedek Kodu")}}
+
+function countUp(b){
+ const m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;
+ const to=+m[1],s=m[2],t0=performance.now();
+ (function f(t){const k=Math.min(1,(t-t0)/800);b.textContent=Math.round(to*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(f)})(t0)}
+
+/* Aktivite haritası */
+function heatHtml(){
+ let h="";const f=new Date(dayStr(-83)+"T00:00:00"),pad=(f.getDay()+6)%7;
+ for(let i=0;i<pad;i++)h+='<i style="background:none"></i>';
+ for(let i=83;i>=0;i--){const d=dayStr(-i),x=S.days[d]||0,c=x>=100?4:x>=50?3:x>=20?2:x>0?1:0;h+='<i class="'+(c?"l"+c:"")+'" title="'+d+' - '+x+' XP"></i>'}
+ return '<h3>📅 Aktivite (son 12 hafta)</h3><div class="heat">'+h+'</div>'}
+      /* Profil */
+function profHtml(){
+ const av=S.av||"🍊";
+ return '<div class="prof"><div class="av">'+av+'</div><div style="flex:1"><input maxlength="24" placeholder="Kodlayıcı" value="'+esc(S.name||"")+'" oninput="S.name=this.value;st.s(\'oh_s\',S)"><div class="avs">'+["🍊","🐬","😄","🧑‍💻","👻","🤖","⛄","😸"].map(a=>'<button class="'+(a==av?"on":"")+'" onclick="setAv(\''+a+'\')">'+a+'</button>').join("")+'</div></div></div>'}
+function setAv(a){S.av=a;st.s("oh_s",S);render()}
+
+/* Günlük hedef */
+function goalHtml(){
+ const g=S.goal||30,x=S.days[dayStr(0)]||0,p=Math.min(100,x/g*100);
+ return '<div class="goal"><div class="ring" style="--p:'+p+'"><b>'+(x>=g?'✓':Math.round(p)+'%')+'</b></div><div><b>Günlük hedef</b><small>'+Math.min(x,g)+' / '+g+' XP'+(x>=g?' · Tamamlandı 🎉':'')+'</small><div class="gs">'+[20,50,100,200,500].map(v=>'<button class="ghost'+(v==g?' on':'')+'" onclick="setGoal('+v+')">'+v+'</button>').join("")+'</div></div></div>'}
+      function setGoal(v){S.goal=v;st.s("oh_s",S);render()}
+/* Konfeti */
+function confetti(){
+ const cs=["#ff7a1a","#ffc400","#4cae00","#2d9cdb","#7c5cff","#e03a3a"];
+ for(let i=0;i<50;i++){const d=document.createElement("i");d.className="cf";
+  d.style.cssText="left:"+Math.random()*100+"vw;background:"+cs[i%6]+";animation-delay:"+Math.random()*.6+"s;animation-duration:"+(1.6+Math.random()*1.4)+"s";
+  document.body.append(d);setTimeout(()=>d.remove(),3500)}}
+/* Ses */
+let AC=null;
+function snd(ok){
+ if(st.g("oh_mute",false))return;
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  (ok?[523,659,784]:[220,165]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.09;
+        o.type=ok?"sine":"sawtooth";o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);
+   o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
+function mute(){const m=!st.g("oh_mute",false);st.s("oh_mute",m);$("#hs b:last-child").textContent=m?"🔇":"🔊"}
+/* Hata defteri */
+function mis(k){
+ const W=S.wrong||{},ls=lessons().filter(l=>l.dil==k),ex=[];
+ Object.keys(W).forEach(key=>{const p=key.split("#"),l=ls.find(x=>x.id==p[0]),e=l&&l.ex[+p[1]];if(e){const c=Object.assign({},e);c._k=key;ex.push(c)}});
+ const use=ex.slice(0,8);
+ if(!use.length){toast("Hata defterin boş 🎉");return}
+ P={L:{id:"_mis",title:"Hata defteri",dil:k,ex:use,rev:true},q:use.map((_,i)=>i),total:use.length,done:0,first:0,fail:new Set()};
+ $("#pl").hidden=false;step()}
+      /* Unvanlar */
+const TT=["Çaylak Havuç","Meraklı Fidan","Etiket Avcısı","Kod Ustası","Efsane Yazılımcı","Usta Portakal","Bilgin Amca","Yazılım Sevdalısı","Bilişim Ustası","Büyük Girişimci","Ateşten Akıl","Üstün Zeka"];
+const lv=()=>Math.floor(S.xp/200)+1;
+const ttl=()=>TT[Math.min(TT.length-1,Math.floor((lv()-1)/3))];
+
+const cnt=()=>Object.keys(S.done).length;
+const cp=k=>{const a=lessons().filter(l=>l.dil==k);return[a.filter(l=>S.done[l.id]).length,Math.max(a.length,1)]};
+const ACH=[
+ {id:"hos",i:"👋",n:"Hoşgeldin",d:"Kullanmaya başla",c:"#ff7a1a",p:()=>[1,1]},
+ {id:"h1",i:"🌱",n:"Hevesli",d:"5 ders tamamla",c:"#4cae00",p:()=>[cnt(),5]},
+ {id:"h2",i:"🌿",n:"Hevesli II",d:"20 ders tamamla",c:"#2d9cdb",p:()=>[cnt(),20]},
+ {id:"h3",i:"🌳",n:"Hevesli III",d:"50 ders tamamla",c:"#7c5cff",p:()=>[cnt(),50]},
+ {id:"h4",i:"🕸️",n:"Kodlama Bağımlısı",d:"100 ders tamamla",c:"#e03a3a",p:()=>[cnt(),100]},
+ {id:"h5",i:"✳️",n:"Büyük Bilgin",d:"300 ders tamamla",c:"#338baa",p:()=>[cnt(),300]},
+ {id:"x1",i:"⭐",n:"XP Ustası",d:"500 XP topla",c:"#e6b000",p:()=>[S.xp,500]},
+ {id:"x2",i:"🌟",n:"XP Ustası II",d:"1200 XP topla",c:"#ff9f1a",p:()=>[S.xp,1200]},
+ {id:"x3",i:"💫",n:"XP Ustası III",d:"6000 XP topla",c:"#ada450",p:()=>[S.xp,6000]},
+ {id:"x4",i:"✨",n:"XP Ustası IV",d:"12000 XP topla",c:"#eaef50",p:()=>[S.xp,12000]},
+ {id:"x5",i:"🌠",n:"XP Ustası V",d:"24000 XP topla",c:"#d00bba",p:()=>[S.xp,24000]},
+   {id:"k1",i:"🌐",n:"Kodlamacı",d:"HTML kursunu tamamla",c:"#ff6b1a",p:()=>cp("html")},
+ {id:"k2",i:"🎨",n:"Tasarımcı",d:"CSS kursunu tamamla",c:"#2d9cdb",p:()=>cp("css")},
+ {id:"k3",i:"🔎",n:"Sosyal",d:"SQL kursunu tamamla",c:"#7c5cff",p:()=>cp("sql")},
+ {id:"k4",i:"⚡",n:"Zoru Başaran",d:"JS kursunu tamamla",c:"#d99a00",p:()=>cp("js")},
+ {id:"k5",i:"🎮",n:"Geliştirici",d:"Python kursunu tamamla",c:"#dd0bba",p:()=>cp("py")},
+ {id:"k6",i:"🐬",n:"Oyuncu",d:"Lua kursunu tamamla",c:"#33f00d",p:()=>cp("lua")},
+ {id:"s1",i:"🐣",n:"Çaylak",d:"3 günlük seri yap",c:"#1fa56f",p:()=>[streakNow(),3]},
+ {id:"s2",i:"💚",n:"Kodlamayı Seven",d:"7 günlük seri yap",c:"#14b8a6",p:()=>[streakNow(),7]},
+ {id:"s3",i:"🏅",n:"Usta",d:"14 günlük seri yap",c:"#f97316",p:()=>[streakNow(),14]},
+ {id:"s4",i:"👑",n:"Büyük Usta",d:"30 günlük seri yap",c:"#eab308",p:()=>[streakNow(),30]},
+ {id:"s5",i:"💻",n:"Kod Bağımlısı",d:"90 günlük seri yap",c:"#faa486",p:()=>[streakNow(),90]},
+ {id:"s6",i:"👾",n:"Girişimci",d:"365 günlük seri yap",c:"#bbbaa7",p:()=>[streakNow(),365]}];
+ ACH.push({id:"passComplete",i:"🎟️",n:"Sezonun Efsanesi",d:"Bir sezon pass'ini tamamen bitir",c:"#65cce8",p:()=>[passLevel(),Math.max(1,passMax())]});
+      function chkAch(){
+ S.ach=S.ach||{};const n=[];
+ ACH.forEach(a=>{if(!S.ach[a.id]){const p=a.p();if(p[0]>=p[1]){S.ach[a.id]=dayStr(0);n.push(a)}}});
+ if(n.length){st.s("oh_s",S);n.forEach((a,i)=>setTimeout(()=>achToast(a),i*2700))}}
+function achToast(a){confetti();const t=document.createElement("div");t.className="ach-pop";t.style.setProperty("--c",a.c);t.innerHTML='<div class="ach-ic">'+a.i+'</div><div><small>'+(a.l||"🏆 Yeni başarım!")+'</small><b>'+a.n+'</b></div>';document.body.append(t);setTimeout(()=>t.remove(),2500)}
+function achHtml(){
+ S.ach=S.ach||{};const n=ACH.filter(a=>S.ach[a.id]).length;
+ return '<h3>🏆 Başarımlar <small class="mute">'+n+'/'+ACH.length+'</small></h3><div class="achs">'+ACH.map(a=>{const u=!!S.ach[a.id],p=a.p(),v=Math.min(p[0],p[1]);return '<div class="ach'+(u?' on':'')+'" style="--c:'+a.c+'"><div class="ach-ic">'+(u?a.i:'🔒')+'</div><b>'+a.n+'</b><small>'+a.d+'</small>'+(u?'<em>'+S.ach[a.id].slice(5).split("-").reverse().join(".")+'</em>':'<div class="pbar"><i style="width:'+(v/p[1]*100)+'%;background:'+a.c+'"></i></div><em>'+v+'/'+p[1]+'</em>')+'</div>'}).join("")+'</div>'}
+  /* ---- GİZLİ ADMIN PANELİ ---- */
+
+function adminUnlock(){
+    const p=prompt("🔐 OrangHTML Admin Şifresi:");
+
+    if(p===null)return;
+
+    if(p!==ADMIN_KEY){
+        toast("❌ Yanlış şifre!");
+        return;
     }
 
-    main {
-      max-width: 700px;
-      margin: 24px;
-      padding: 48px;
-      text-align: center;
-      background: white;
-      border: 4px solid #f97316;
-      border-radius: 24px;
-      box-shadow: 0 12px 30px rgba(194, 65, 12, 0.15);
+    adminPanel();
+}
+
+function adminPanel(){
+    $("#adminPanel")?.remove();
+
+    const box=document.createElement("div");
+    box.id="adminPanel";
+
+    box.style.cssText=`
+        position:fixed;
+        inset:0;
+        z-index:200;
+        background:rgba(0,0,0,.8);
+        display:grid;
+        place-items:center;
+        padding:20px;
+    `;
+      box.innerHTML=`
+    <div style="
+        width:100%;
+        max-width:400px;
+        background:var(--card);
+        color:var(--ink);
+        border:2px solid var(--or);
+        border-radius:22px;
+        padding:20px;
+        max-height:85vh;
+        overflow:auto;
+    ">
+        <h2 style="color:var(--or)">🛠️ OrangHTML Admin</h2>
+        <p class="mute">Yönetici kontrol paneli</p>
+
+        <hr style="border-color:var(--line)">
+
+        <h3>⭐ XP Yönetimi</h3>
+
+        <input id="adminXp"
+        type="number"
+        min="0"
+        placeholder="Eklenecek XP miktarı"
+        class="sq">
+
+        <button class="big" style="width:100%"
+        onclick="adminGiveXP()">
+        XP Ekle
+        </button>
+      <h3>🏆 Başarımlar</h3>
+
+        <button class="big" style="width:100%"
+        onclick="adminAllAchievements()">
+        Bütün Başarımları Aç
+        </button>
+
+        <h3>🔥 Seri Yönetimi</h3>
+
+        <button class="big" style="width:100%"
+        onclick="adminInfinite()">
+        ♾️ Sonsuz Seri + Kalkan
+        </button>
+
+        <h3>⚙️ Diğer</h3>
+
+        <button class="ghost" style="width:100%"
+        onclick="adminNormal()">
+        Normal Seriye Dön
+        </button>
+
+        <button class="ghost" style="width:100%;margin-top:10px"
+        onclick="$('#adminPanel').remove()">
+        Paneli Kapat
+        </button>
+    </div>`;
+
+    document.body.append(box);
+      }
+      function adminGiveXP(){
+    const v=Number($("#adminXp").value);
+
+    if(!Number.isSafeInteger(v)||v<=0){
+        toast("Geçerli bir XP miktarı gir!");
+        return;
     }
 
-    h1 {
-      margin-top: 0;
-      color: #ea580c;
-      font-size: 3rem;
-    }
+    S.xp+=v;
+    passAddXP(v);
+    st.s("oh_s",S);
+    render();
+    toast("⭐ "+v+" XP eklendi!");
+}
 
-    p {
-      line-height: 1.6;
-      font-size: 1.1rem;
-    }
+function adminAllAchievements(){
+    S.ach=S.ach||{};
 
-    button {
-      margin-top: 16px;
-      padding: 12px 20px;
-      border: 0;
-      border-radius: 999px;
-      background: #f97316;
-      color: white;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #ea580c;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>🍊 Welcome to OrangHTML</h1>
-    <p>This is my first custom webpage, hosted with GitHub Pages.</p>
-    <button id="helloButton">Say hello</button>
-  </main>
-
-  <script>
-    document.getElementById("helloButton").addEventListener("click", function () {
-      alert("Hello, orang!");
+    ACH.forEach(a=>{
+        S.ach[a.id]=dayStr(0);
     });
-  </script>
+
+    st.s("oh_s",S);
+    render();
+    toast("🏆 Bütün başarımlar açıldı!");
+}
+      function adminInfinite(){
+    S.adminInfiniteStreak=true;
+    S.adminInfiniteShield=true;
+
+    st.s("oh_s",S);
+    render();
+
+    toast("♾️ Sonsuz seri ve kalkan aktif!");
+}
+
+function adminNormal(){
+    S.adminInfiniteStreak=false;
+    S.adminInfiniteShield=false;
+
+    st.s("oh_s",S);
+    render();
+
+    toast("Normal seri sistemine dönüldü.");
+      }
+      /* ---- Ders oynatıcı ---- */
+let P=null;
+function play(id){
+ const L=lessons().find(l=>l.id==id);
+ if(!L||!L.ex.length){toast("Bu derste alıştırma yok");return}
+ 
+  if(L.ch&&S.chf&&S.chf[L.id]==dayStr(0)){toast("⏳ Bugün başaramadın, yarın tekrar dene");return}
+ P={L:L,q:L.ex.map((_,i)=>i),total:L.ex.length,done:0,first:0,fail:new Set()};
+ $("#pl").hidden=false;step()}
+const quit=()=>{$("#qd").hidden=false};
+function closePl(){clearInterval(TMR);$("#qd").hidden=true;$("#pl").hidden=true;P=null;render()}
+function rev(k){
+ const pool=[];lessons().filter(l=>l.dil==k).forEach(l=>l.ex.forEach(e=>{if(e.t!="bilgi")pool.push(e)}));
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const ex=pool.slice(0,6);
+ if(!ex.length){toast("Tekrar için alıştırma yok");return}
+ P={L:{id:"_rev",title:"Günlük tekrar",dil:k,ex:ex,rev:true},q:ex.map((_,i)=>i),total:ex.length,done:0,first:0,fail:new Set()};
+ $("#pl").hidden=false;step()}
+function mk(code,d){
+ const DK='<style>html{background:#1a1410;color:#f6ece2}a{color:#ff9c4d}</style>';
+ if(d=="js")return DK+'<pre id="__o" style="font:14px monospace"></pre><scr'+'ipt>const _o=document.getElementById("__o"),_L=m=>_o.textContent+=m+"\\n";console.log=(...a)=>_L(a.join(" "));try{'+code+'\n}catch(e){_L("Hata: "+e.message)}</scr'+'ipt>';
+ if(d=="css")return DK+'<style>'+code+'</style><h1>Başlık</h1><p>Bir paragraf ve <a href="#">bağlantı</a>.</p><ul><li>Madde</li></ul><button>Düğme</button>';
+  return DK+code}
+function step(){
+ if(!P.q.length)return fin();
+ const i=P.q[0],e=P.L.ex[i],dil=P.L.dil;P.i=i;P.cur=e;P.sel=null;P.el=null;P.chk=false;
+ $("#bar i").style.width=(P.done/P.total*100)+"%";
+ const cb=(c,k)=>{const l=c.label||dil,can=["html","css","js"].includes(l);return '<pre class="code"><button class="cp" onclick="cpy(this)">📋 Kopyala</button><span>'+esc(l)+'</span><code>'+esc(c.code)+'</code></pre>'+(can?'<button class="ghost" onclick="runEx('+k+')">▶ Çalıştır</button><iframe id="ex'+k+'" sandbox="allow-scripts" hidden></iframe>':'')};
+  let h='<h2>'+fmt(e.q)+'</h2>'+e.desc.map(d=>'<p>'+fmt(d)+'</p>').join("");
+  if(e.video){const v=ytSrc(e.video);if(v)h+='<div class="vid"><iframe src="'+v+'" allowfullscreen allow="fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'}
+ let f='<button class="big" id="ck" onclick="check()" disabled>Kontrol et</button>';
+ if(e.t=="bilgi"){h+=e.codes.map(cb).join("");f='<button class="big" onclick="info()">Devam</button>'}
+ else if(e.t=="coktan")h+=e.codes.map(cb).join("")+'<div class="opts">'+e.opts.map((o,k)=>'<button class="opt" onclick="pick('+k+',this)">'+fmt(o.t)+'</button>').join("")+'</div>';
+  else if(e.t=="dogruyanlis")h+=e.codes.map(cb).join("")+'<div class="opts two"><button class="opt" onclick="pick(1,this)">Doğru</button><button class="opt" onclick="pick(0,this)">Yanlış</button></div>';
+ else if(e.t=="yanlis")h+='<div class="lines">'+(e.codes[0]?e.codes[0].code:"").split("\n").map((t,k)=>'<button class="ln" onclick="pick('+(k+1)+',this)"><i>'+(k+1)+'</i><span>'+(esc(t)||" ")+'</span></button>').join("")+'</div>';
+ else{const b=e.codes.find(c=>c.label=="baslangic"),can=["html","css","js"].includes(dil);
+  h+='<textarea id="ed" class="tab" spellcheck="false" autocapitalize="off">'+esc(b?b.code:"")+'</textarea><div class="row">'+(can?'<button class="ghost" onclick="run()">▶ Çalıştır</button>':"")+(e.hint?'<button class="ghost" onclick="$(\'#hn\').hidden=false">💡 İpucu</button>':"")+'</div><p id="hn" class="mute" hidden>💡 '+fmt(e.hint)+'</p><iframe id="pv" sandbox="allow-scripts" hidden></iframe>';
+      setTimeout(()=>{const t=$("#ed");if(t)t.addEventListener("input",()=>{$("#ck").disabled=false});$("#ck").disabled=false},0)}
+  $("#pb").innerHTML=h;$("#ft").innerHTML=f;$("#pb").scrollTop=0;startTm(e.time||(P.L.ch&&e.t!="bilgi"?30:0))}
+function pick(k,el){P.sel=k;qa(".opt,.ln").forEach(b=>b.classList.remove("sel"));el.classList.add("sel");P.el=el;$("#ck").disabled=false}
+function run(){const f=$("#pv");f.hidden=false;f.srcdoc='<style>html{background:#1a1410;color:#f6ece2}</style>'+mk($("#ed").value,P.L.dil)}
+function runEx(k){const c=P.cur.codes[k],f=$("#ex"+k);f.hidden=false;f.srcdoc=mk(c.code,c.label||P.L.dil)}
+const nz=(s,d)=>{s=s.replace(/\s+/g,"").replace(/'/g,'"').replace(/;+$/,"");return d=="js"?s:s.toLowerCase()};
+      function okCode(e,v){
+ const d=P.L.dil,a=e.codes.find(c=>c.label=="cevap"),n=nz(v,d),r=e.must.length+e.rx.length;
+ const byRule=r>0&&e.must.every(m=>n.includes(nz(m,d)))&&e.rx.every(x=>{try{return new RegExp(x,"i").test(v)}catch(z){return false}});
+ return !!(byRule||(a&&n==nz(a.code,d)))}
+function check(){
+ if(P.chk)return;clearInterval(TMR);P.chk=true;;const e=P.cur;let ok,ans="";
+ if(e.t=="kod"){ok=okCode(e,$("#ed").value);const a=e.codes.find(c=>c.label=="cevap");ans=a?a.code:"";$("#ed").readOnly=true}
+ else{
+  if(e.t=="coktan"){ok=!!e.opts[P.sel].c;ans=(e.opts.find(o=>o.c)||{}).t||""}
+  else if(e.t=="dogruyanlis"){const t=/^(d|t|e)/i.test(e.ans||"d");ok=(P.sel==1)==t;ans=t?"Doğru":"Yanlış"}
+  else{ok=P.sel==parseInt(e.ans);ans="Satır "+e.ans}
+ qa(".opt,.ln").forEach(b=>{b.disabled=true});P.el.classList.add(ok?"good":"bad");
+  if(!ok&&e.t=="coktan")qa(".opt")[e.opts.findIndex(o=>o.c)].classList.add("good");
+  if(!ok&&e.t=="yanlis"&&qa(".ln")[parseInt(e.ans)-1])qa(".ln")[parseInt(e.ans)-1].classList.add("good");
+  if(!ok&&e.t=="dogruyanlis")qa(".opt")[ans=="Doğru"?0:1].classList.add("good")}
+ S.ans++;if(ok)S.ok++;
+  snd(ok);S.wrong=S.wrong||{};
+ if(!ok&&!P.L.rev)S.wrong[P.L.id+"#"+P.i]=1;
+ if(ok&&P.cur._k&&!P.fail.has(P.i))delete S.wrong[P.cur._k];
+  P.cmb=ok&&!P.fail.has(P.i)?(P.cmb||0)+1:0;if(P.cmb>=3)P.bonus=(P.bonus||0)+2;
+ P.q.shift();if(ok){P.done++;if(!P.fail.has(P.i))P.first++}else{P.fail.add(P.i);P.q.push(P.i)}
+ const w=["Harika!","Doğru!","Kaptın sen bunu!","Tadından yenmez!","İşi bitirmişsin!","Ustaların ustası!","Bire bir doğru!","Cevap anahtarı gibi!","Mükemmel!","Çalışmışsın!"][Math.floor(Math.random()*4)];
+ $("#ft").innerHTML='<div class="fb '+(ok?"ok":"no")+'"><div><b>'+(ok?w+(P.cmb>=3?' 🔥 x'+P.cmb+' kombo! +2 XP':''):"Tam olmadı")+'</b>'+(e.exp?'<p>'+fmt(e.exp)+'</p>':"")+(!ok&&ans?'<p>Doğru cevap:</p><pre>'+esc(ans)+'</pre>':"")+'</div><button class="big" onclick="step()">Devam</button></div>'}
+function info(){P.q.shift();P.done++;step()}
+function fin(){clearInterval(TMR);
+ const qn=P.L.ex.filter(x=>x.t!="bilgi").length,acc=qn?Math.round(P.first/qn*100):100,xp=P.L.ch&&!S.done[P.L.id]?60:P.first*12+13+(P.bonus||0);
+ const t=dayStr(0);
+
+if(!S.adminInfiniteStreak && S.last!=t){
+    if(S.last==dayStr(-1)) S.streak++;
+    else if(S.last==dayStr(-2)&&(S.shield||0)>0){
+        S.shield--;
+        S.streak++;
+        setTimeout(()=>toast("🛡️ Seri kalkanı seni kurtardı!"),1200);
+    }else S.streak=1;
+
+    if(S.streak%7==0 && !S.adminInfiniteShield){
+        S.shield=Math.min(2,(S.shield||0)+1);
+        setTimeout(()=>toast("🛡️ Yeni seri kalkanı kazandın!"),1500);
+    }
+
+    S.last=t;
+          }
+              S.days[t]=(S.days[t]||0)+xp;const l0=lv();S.xp+=xp;passAddXP(xp);if(lv()>l0)setTimeout(()=>achToast({i:"🚀",n:"Seviye "+lv()+" · "+ttl(),c:"#ff7a1a",l:"🚀 Seviye atladın!"}),3000);if(!P.L.rev)S.done[P.L.id]=1;st.s("oh_s",S);chkAch();
+ $("#bar i").style.width="100%";
+ $("#pb").innerHTML='<div class="fin"><div class="em">'+(acc>=90?"🤩":acc>=60?"😄":"🍊")+'</div><h1>'+(P.L.ch?"🏆 Challenge tamamlandı!":P.L.rev?P.L.title+" tamamlandı!":"Ders tamamlandı!")+'</h1><div class="grid"><div class="stat">⭐<b>'+xp+'</b>XP</div><div class="stat">🎯<b>'+acc+'%</b>ilk denemede</div></div></div>';
+  qa(".fin .stat b").forEach(countUp);
+ $("#ft").innerHTML='<button class="big" onclick="closePl()">Bitir</button>';confetti()}
+      /* ---- Oyun alanı ---- */
+const DEF="<h1>Merhaba Dünya!</h1>\n<style>\n  h1 { color: #ff7a1a; font-family: sans-serif }\n body { background: #1a1410; color: #f6ece2; -webkit-user-select:none }</style>\n<scr"+"ipt>\n  document.body.append(\"Kodun çalışıyor!\")\n</scr"+"ipt>";
+let T;
+function pg(){$("#v").innerHTML='<h2 class="pt">🧪 Oyun alanı</h2><p class="mute">İstediğin kadar HTML, CSS ve JS yaz; sonuç altta anında görünür.</p><textarea id="pgc" class="tab" spellcheck="false" autocapitalize="off" oninput="pgRun()">'+esc(st.g("oh_pg9",DEF))+'</textarea><iframe id="pgf" sandbox="allow-scripts"></iframe>';pgRun(0)}
+function pgRun(d){clearTimeout(T);T=setTimeout(()=>{const v=$("#pgc");if(!v)return;st.s("oh_pg9",v.value);$("#pgf").srcdoc=v.value},d===0?0:400)}
+
+      document.addEventListener("keydown",e=>{if(e.key=="Tab"&&e.target.classList&&e.target.classList.contains("tab")&&!e.shiftKey){e.preventDefault();const t=e.target;t.setRangeText("  ",t.selectionStart,t.selectionEnd,"end");t.dispatchEvent(new Event("input",{bubbles:true}))}});
+
+document.addEventListener("keydown",e=>{
+ if($("#pl").hidden||!$("#qd").hidden)return;
+ const ta=e.target.tagName=="TEXTAREA";
+ if(e.key=="Enter"&&(!ta||e.ctrlKey||e.metaKey)){const b=$("#ft button");if(b&&!b.disabled){e.preventDefault();b.click()}}
+ else if(!ta&&/^[1-4]$/.test(e.key)){const o=qa(".opt")[+e.key-1];if(o&&!o.disabled)o.click()}});
+      function createWinterFX(){const fx=document.createElement("div");fx.id="winterFX";document.body.prepend(fx);for(let i=0;i<32;i++){const f=document.createElement("span");f.className="wflake";f.textContent=["❄","❅","❆","✧"][i%4];f.style.left=Math.random()*100+"%";f.style.fontSize=(12+Math.random()*17)+"px";f.style.animationDuration=(7+Math.random()*13)+"s";f.style.animationDelay=(-Math.random()*20)+"s";f.style.setProperty("--drift",(Math.random()*100-50)+"px");fx.append(f)}}
+function loadPassTheme(){passData();if(S.equippedTheme&&S.equippedTheme!=="default"&&PASS_THEMES[S.equippedTheme]&&S.ownedThemes.includes(S.equippedTheme)){applyPassTheme(S.equippedTheme)}else{document.documentElement.dataset.xmas=st.g("oh_xmas",true)?"1":"0"}}
+createWinterFX();loadPassTheme();
+
+go("learn");chkAch();
+</script>
 </body>
 </html>
