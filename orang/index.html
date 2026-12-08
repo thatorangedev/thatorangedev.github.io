@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101318">
+<meta name="author" content="iloveorangesyum">
+<meta name="description" content="Orang!, Türkçe geliştirilmiş bir arama motorudur.">
+<meta name="keywords" content="web, search, arama, browser, engine">
+<title>Orang!</title>
+<style>
+/* DARK MODE */
+:root { --bg: #000000; --text: #ffffff; --card: #112222; --card-text: #ffffef; --border: gray; --accent: #ffa500; }
+
+/* LIGHT MODE */
+body.light { --bg: #ffffff; --text: #202124; --card: #eeeeee; --card-text: #202124; --border: #cccccc; --accent: #ff8800; }
+body { background-color: var(--bg) !important; color: var(--text) !important; }
+
+h1 { color: #ffa500; text-align: center; }
+
+.input { width: 100%; height: 50px; padding: 0 22px; background: white; color: #202124; border: 1px solid #dfe1e5; border-radius: 30px; font-size: 16px; outline: none; box-sizing: border-box; transition: 0.2s; }
+.input:hover { box-shadow: 0 1px 6px #0002; }
+.input:focus { border-color: transparent; box-shadow: 0 1px 6px #0003; }
+.input::placeholder { color: #80868b; }
+
+.divd1 { margin-left: 20px; color: #ffffff; background-color: #ffa500; border: 2px dotted white; border-radius: 12px; width: 100px; height: 35px; }
+.accmenubtn { background-color: #0ffff0; border: 2px solid blue; border-radius: 40px; width: 40px; height: 40px; display: inline-block; font-size: 25px; }
+
+/* Ana sayfa feed */
+.main-feed h3 { color: var(--accent); background-color: var(--card); border: 2px solid var(--border); border-radius: 10px 10px 0 0; width: 335px; height: 69px; text-align: center; box-sizing: border-box; margin-bottom: 0; margin-top: 14px; }
+.main-feed p { color: var(--card-text); background-color: var(--card); border: 2px solid var(--border); border-radius: 0 0 10px 10px; text-align: left; width: 335px; height: 190px; box-sizing: border-box; margin-bottom: 0; margin-top: 0; line-height: 1.6; font-size: 12px; padding: 8px; overflow-wrap: break-word; }
+.main-feed img { border: 1px solid green; border-radius: 12px; width: 90px; height: 90px; float: right; margin: 0 0 8px 8px; }
+.main-feed a { color: var(--accent); text-decoration: none; background-color: #000aaa; width: 60px; height: 35px; display: inline-block; text-align: center; border: 1px solid gray; border-radius: 8px; margin-top: 6px;}
+
+/* Sayfalar: başlangıçta gizli, sadece 'aktif' olan görünür */
+.sayfa { display: none; padding: 0; border: none; margin-top: 10px; border-radius: 5px; }
+.aktif { display: block; }
+
+/* Geri tuşu */
+.anasayfa-at { color: #ffffff; background-color: #ffa540; border: 1px solid white; border-radius: 12px; }
+/* SONUÇ KARTI */
+.sonuckarti h3 { color: #ffffff; background-color: #aaa0ff; border-radius: 12px 12px 0 0; text-align: center; width: 335px; height: 40px; margin-bottom: 0; box-sizing: border-box; margin-top: 20px; }
+.sonuckarti h4 { color: #ffffff; background-color: #808080; box-sizing: border-box; width: 335px; height: 120px; margin-bottom: 0; margin-top: 0; }
+.sonuckarti a { color: #87ceeb; text-decoration: none; border-radius: 5px; background-color: #ffffff; }
+
+/* TARAYICI */
+.tarayici-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.tarayici-frame { width: 100%; height: calc(100vh - 80px); border: 1px solid var(--border); border-radius: 10px; background: white; }
+/* Offline uyarısı */
+#offlineAlert { position: fixed; top: 18px; left: 50%; transform: translate(-50%, -150%); width: calc(100% - 32px); max-width: 360px; box-sizing: border-box; padding: 14px; background: #101018; color: white; border: 1px solid #3275a8; border-radius: 23px; box-shadow: 0 0 25px #3832a8; z-index: 999999; font-family: system-ui, sans-serif; opacity: 0; transition: 0.4s ease; }
+#offlineAlert.show { transform: translate(-50%, 0); opacity: 1; }
+#offlineAlert .offline-title { color: #ff7849; font-weight: 800; font-size: 12px; letter-spacing: 1px; }
+#offlineAlert .offline-text { color: #c4c4d4; font-size: 10px; margin-top: 7px; }
+#offlineAlert .offline-icon { font-size: 16px; margin-right: 8px; }
+
+/* Dokunma vurgusu ve odak çerçevelerini kapat */
+* { -webkit-tap-highlight-color: transparent; }
+button, a, input, select, textarea { outline: none; }
+button:focus, button:active, a:focus, a:active { outline: none; box-shadow: none; }
+
+/* Metin kopyalama engeli (input'lar hariç) */
+* { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+</style>
+</head>
+<body>
+
+<!--- anasayfa --->
+<div id="anasayfa" class="sayfa aktif">
+    <button class="accmenubtn" onclick="sayfaGoster('hesap')">😄</button>
+    <h1>Orang!</h1>
+    <input class="input" id="aramabar-ana" placeholder="Arama yap veya bir URL gir.">
+    <div style="height: 20px;"></div>
+    <button class="divd1" id="aramayap-ana" onclick="aramaYap()">Orang!'da Ara</button>
+
+    <div class="main-feed" data-haberler data-baslangic="1">
+        <h3>${haberbaslik1}</h3>
+        <p>${habermetin1}</p>
+        <a href="${haberurl1}" target="_blank">Oku</a>
+                <h3>${haberbaslik2}</h3>
+        <p>${habermetin2}</p>
+        <a href="${haberurl2}" target="_blank">Oku</a>
+                <h3>${haberbaslik3}</h3>
+        <p>${habermetin3}</p>
+        <a href="${haberurl3}" target="_blank">Oku</a>
+                <h3>${haberbaslik4}</h3>
+        <p>${habermetin4}</p>
+        <a href="${haberurl4}" target="_blank">Oku</a>
+                <h3>${haberbaslik5}</h3>
+        <p>${habermetin5}</p>
+        <a href="${haberurl5}" target="_blank">Oku</a>
+<div>
+        <button style="color: #ffffff; background-color: #000faa; margin-left: 100px; width: 140px; height: 50px; border: 1px solid white; border-radius: 10px;" onclick="sayfaGoster('habersayfa')">Daha fazla haber</button>
+        </div>
+    </div>
+</div>
+
+<!--- hesap yönetim --->
+<div id="hesap" class="sayfa">
+    <button onclick="sayfaGoster('anasayfa')" class="anasayfa-at">← Anasayfa</button>
+    <div>
+        <h2 style="margin-bottom: 15px;">Ayarlar</h2>
+        <h4 style="margin-bottom: 6px;">Görünüm</h4>
+        <button id="themeButton" onclick="toggleTheme()">☀ Açık Mod</button>
+    </div>
+</div>
+<!--- arama sonuçları --->
+<div id="arama-sonuc" class="sayfa">
+    <button class="anasayfa-at" onclick="sayfaGoster('anasayfa')">← Anasayfa</button>
+    <h1>Orang!</h1>
+    <input class="input" id="aramabar-sonuc" placeholder="Bir şeyler arayın...">
+    <div id="sonuclar" class="sonuckarti"></div>
+</div>
+
+<!--- daha fazla haber --->
+<div class="sayfa" id="habersayfa">
+<button class="anasayfa-at" onclick="sayfaGoster('anasayfa')">← Anasayfa</button>
+<div class="main-feed" data-haberler data-baslangic="6">
+        <h3>${haberbaslik6}</h3>
+        <p>${habermetin6}</p>
+        <a href="${haberurl6}" target="_blank">Oku</a>
+                <h3>${haberbaslik7}</h3>
+        <p>${habermetin7}</p>
+        <a href="${haberurl7}" target="_blank">Oku</a>
+                <h3>${haberbaslik8}</h3>
+        <p>${habermetin8}</p>
+        <a href="${haberurl8}" target="_blank">Oku</a>
+<h3>${haberbaslik9}</h3>
+        <p>${habermetin9}</p>
+        <a href="${haberurl9}" target="_blank">Oku</a>
+                <h3>${haberbaslik10}</h3>
+        <p>${habermetin10}</p>
+        <a href="${haberurl10}" target="_blank">Oku</a>
+                <h3>${haberbaslik11}</h3>
+        <p>${habermetin11}</p>
+        <a href="${haberurl11}" target="_blank">Oku</a>
+                <h3>${haberbaslik12}</h3>
+        <p>${habermetin12}</p>
+        <a href="${haberurl12}" target="_blank">Oku</a>
+                <h3>${haberbaslik13}</h3>
+        <p>${habermetin13}</p>
+        <a href="${haberurl13}" target="_blank">Oku</a>
+                <h3>${haberbaslik14}</h3>
+        <p>${habermetin14}</p>
+        <a href="${haberurl14}" target="_blank">Oku</a>
+<h3>${haberbaslik15}</h3>
+        <p>${habermetin15}</p>
+        <a href="${haberurl15}" target="_blank">Oku</a>
+                <h3>${haberbaslik16}</h3>
+        <p>${habermetin16}</p>
+        <a href="${haberurl16}" target="_blank">Oku</a>
+                <h3>${haberbaslik17}</h3>
+        <p>${habermetin17}</p>
+        <a href="${haberurl17}" target="_blank">Oku</a>
+                <h3>${haberbaslik18}</h3>
+        <p>${habermetin18}</p>
+        <a href="${haberurl18}" target="_blank">Oku</a>
+                <h3>${haberbaslik19}</h3>
+        <p>${habermetin19}</p>
+        <a href="${haberurl19}" target="_blank">Oku</a>
+                <h3>${haberbaslik20}</h3>
+        <p>${habermetin20}</p>
+        <a href="${haberurl20}" target="_blank">Oku</a>
+        </div>
+</div>
+<!--- tarayıcı modu --->
+<div id="tarayici" class="sayfa">
+    <div class="tarayici-bar">
+        <button onclick="sayfaGoster('anasayfa')">← Çık</button>
+        <input id="tarayici-adres" class="input" readonly>
+        <button onclick="tarayiciYenile()">⟳</button>
+    </div>
+    <div id="tarayici-uyari" style="display:none;"></div>
+    <iframe id="tarayici-frame" class="tarayici-frame"
+            sandbox="allow-scripts allow-forms allow-same-origin allow-popups"
+            referrerpolicy="no-referrer"></iframe>
+</div>
+
+<!--- internet koptu --->
+<div id="offlineAlert" role="status" aria-live="polite">
+    <div style="display:flex;align-items:center">
+        <span class="offline-icon">🙁</span>
+        <div>
+            <div class="offline-title" id="offlineTitle">BAĞLANTI KESİLDİ</div>
+            <div class="offline-text" id="offlineText">Sunucuya bağlanılamıyor.</div>
+        </div>
+    </div>
+</div>
+<!---||||| TÜM JAVASCRIPT TEK YERDE |||||--->
+<script>
+/* ========== SİTE VERİTABANI ========== */
+const veritabani = [
+    {
+        baslik: "Vikipedi",
+        aciklama: "Özgür ansiklopedi.",
+        link: "https://tr.wikipedia.org",
+        etiketler: ["ansiklopedi", "bilgi", "makale"]
+    },
+    {
+        baslik: "YouTube",
+        aciklama: "Video izleme ve paylaşma platformu.",
+        link: "https://youtube.com",
+        etiketler: ["video", "müzik", "izle"]
+    },
+    {
+        baslik: "Orange's Place",
+        aciklama: "Orange’nin blog sayfası ve kendi web sitesine hoşgeldin!",
+        link: "https://iloveorangesyum.netlify.app",
+        etiketler: ["video","resmi","site","orang"]
+    }
+];
+
+/* ========== İZİNLİ SİTELER (tarayıcı modu) ========== */
+const IZINLI_SITELER = [
+    "tr.wikipedia.org",
+    "example.com",
+    "wikipedia.org",
+    "iloveorangesyum.netlify.app",
+    "doi.org",
+    "watchre.netlify.app",
+    "jubbio.com",
+    "eba.gov.tr",
+    "tdk.gov.tr",
+    "turkiye.gov.tr",
+    "placehold.co",
+    "kahoot.it",
+    "embed.kahoot.it",
+    "bing.com/copilotsearch?q=test"
+];
+/* ========== SAYFALAR ARASI GEZİNME ========== */
+function sayfaGoster(sayfaId) {
+    document.querySelectorAll(".sayfa").forEach(function (sayfa) {
+        sayfa.classList.remove("aktif");
+    });
+    document.getElementById(sayfaId).classList.add("aktif");
+}
+
+/* ========== TEMA ========== */
+function applyTheme() {
+    const theme = localStorage.getItem("orang-theme") || "dark";
+    document.body.classList.toggle("light", theme === "light");
+    document.getElementById("themeButton").textContent =
+        theme === "light" ? "🌙 Karanlık Mod" : "☀️ Açık Mod";
+}
+
+function toggleTheme() {
+    const current = localStorage.getItem("orang-theme") || "dark";
+    localStorage.setItem("orang-theme", current === "dark" ? "light" : "dark");
+    applyTheme();
+}
+/* ========== TARAYICI MODU ========== */
+function urlIzinliMi(girdi) {
+    try {
+        const u = new URL(girdi);
+        return u.protocol === "https:" && IZINLI_SITELER.includes(u.hostname);
+    } catch (e) {
+        return false;
+    }
+}
+
+function tarayiciAc(adres) {
+    const frame = document.getElementById("tarayici-frame");
+    const uyari = document.getElementById("tarayici-uyari");
+
+    document.getElementById("tarayici-adres").value = adres;
+    sayfaGoster("tarayici");
+
+    if (!urlIzinliMi(adres)) {
+        frame.src = "https://placehold.co/350x700?text=Bu+site+desteklenmiyor&font=poppins";
+        uyari.textContent = "Orang!, bu siteyi desteklemiyor.";
+        uyari.style.display = "block";
+        return;
+    }
+
+    uyari.style.display = "none";
+    frame.src = adres;
+}
+
+function tarayiciYenile() {
+    const adres = document.getElementById("tarayici-adres").value;
+    if (urlIzinliMi(adres)) {
+        document.getElementById("tarayici-frame").src = adres;
+    }
+}
+/* ========== VERİTABANINDA ARAMA ========== */
+function ara(sorgu) {
+    const kutu = document.getElementById("sonuclar");
+    kutu.textContent = "";
+
+    const kelime = sorgu.toLocaleLowerCase("tr");
+
+    const bulunanlar = veritabani.filter(function (site) {
+        const metin = (site.baslik + " " + site.aciklama + " " + site.etiketler.join(" "))
+            .toLocaleLowerCase("tr");
+        return metin.includes(kelime);
+    });
+
+    if (bulunanlar.length === 0) {
+        kutu.textContent = "Sonuç bulunamadı.";
+        return;
+    }
+
+    bulunanlar.forEach(function (site) {
+        const h3 = document.createElement("h3");
+        h3.textContent = site.baslik;
+
+        const h4 = document.createElement("h4");
+        h4.textContent = site.aciklama;
+
+        const a = document.createElement("a");
+        a.href = site.link;
+        a.textContent = "Sayfayı Ziyaret Et";
+        a.target = "_blank";
+
+        kutu.append(h3, h4, a);
+    });
+}
+
+/* ========== ARAMA SİSTEMİ ========== */
+// Tek giriş noktası: https:// ile başlıyorsa tarayıcı modu, değilse normal arama
+function sorguCalistir(deger) {
+    if (deger.toLowerCase().startsWith("https://")) {
+        tarayiciAc(deger);
+        return;
+    }
+    document.getElementById("aramabar-sonuc").value = deger;
+    sayfaGoster("arama-sonuc");
+    ara(deger);
+}
+
+function aramaYap() {
+    const deger = document.getElementById("aramabar-ana").value.trim();
+
+    if (deger === "") {
+        alert("Lütfen bir şey yazın.");
+        return;
+    }
+    sorguCalistir(deger);
+}
+
+const aramaAna = document.getElementById("aramabar-ana");
+const aramaSonuc = document.getElementById("aramabar-sonuc");
+
+// İki input canlı senkron
+aramaAna.addEventListener("input", function () { aramaSonuc.value = aramaAna.value; });
+aramaSonuc.addEventListener("input", function () { aramaAna.value = aramaSonuc.value; });
+
+// Enter ile arama (iki input için de)
+aramaAna.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") aramaYap();
+});
+aramaSonuc.addEventListener("keydown", function (e) {
+    const v = this.value.trim();
+    if (e.key === "Enter" && v !== "") sorguCalistir(v);
+});
+/* ========== GOOGLE HABERLER (RSS) ========== */
+const RSS = "https://news.google.com/rss?hl=tr&gl=TR&ceid=TR:tr";
+
+function temizle(s) {
+    return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+async function haberCek() {
+    // Yol 1: rss2json
+    try {
+        const c = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(RSS));
+        const v = await c.json();
+        if (v.items && v.items.length) {
+            return v.items.map(function (i) {
+                const aciklama = (i.description || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").trim();
+                return {
+                    baslik: i.title || "Başlık yok",
+                    metin: i.author || aciklama || "Google Haberler",
+                    url: i.link || i.guid || ""
+                };
+            });
+        }
+    } catch (e) {
+        console.error("rss2json başarısız:", e);
+    }
+  // Yol 2-3: CORS proxy'ler
+    const proxyler = [
+        "https://api.allorigins.win/raw?url=",
+        "https://corsproxy.io/?"
+    ];
+
+    for (const p of proxyler) {
+        try {
+            const c = await fetch(p + encodeURIComponent(RSS));
+            const xml = await c.text();
+            const doc = new DOMParser().parseFromString(xml, "text/xml");
+            const liste = Array.from(doc.querySelectorAll("item")).map(function (i) {
+                const kaynak = i.querySelector("source");
+                const aciklama = (i.querySelector("description")?.textContent || "")
+                    .replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").trim();
+                return {
+                    baslik: i.querySelector("title")?.textContent || "Başlık yok",
+                    metin: kaynak ? "Kaynak: " + kaynak.textContent : (aciklama || "Google Haberler"),
+                    url: i.querySelector("link")?.textContent || i.querySelector("guid")?.textContent || ""
+                };
+            });
+            if (liste.length) return liste;
+        } catch (e) {
+            console.error(p + " başarısız:", e);
+        }
+    }
+    return [];
+}
+async function haberleriYukle() {
+    const alanlar = document.querySelectorAll("[data-haberler]");
+    if (!alanlar.length) return;
+
+    const regex = /\$\{haber(baslik|metin|url)(\d+)\}/g;
+
+    const haberler = await haberCek();
+    haberler.sort(function () { return Math.random() - 0.5; });
+
+    alanlar.forEach(function (kutu) {
+        // Şablonu ilk seferde sakla, tekrar yüklemede bozulmasın
+        if (!kutu.dataset.sablon) kutu.dataset.sablon = kutu.innerHTML;
+        const sablon = kutu.dataset.sablon;
+        const ofset = Number(kutu.dataset.baslangic || 0);
+
+        kutu.innerHTML = sablon.replace(regex, function (tam, tur, no) {
+            if (haberler.length === 0) {
+                return tur === "url" ? "#" : "Haber yüklenemedi.";
+            }
+const haber = haberler[(ofset + Number(no) - 1) % haberler.length];
+            let deger = haber[tur] || "";
+            if (tur === "url" && !deger.startsWith("http")) deger = "#";
+            return temizle(deger);
+        });
+    });
+}
+/* ========== İNTERNET BAĞLANTISI UYARISI ========== */
+const offlineAlert = document.getElementById("offlineAlert");
+const offlineTitle = document.getElementById("offlineTitle");
+const offlineText = document.getElementById("offlineText");
+
+function updateConnection() {
+    if (!navigator.onLine) {
+        offlineTitle.textContent = "Bağlantı Koptu";
+        offlineText.textContent = "Sayfayı yenile veya internetini kontrol et.";
+        offlineAlert.classList.add("show");
+    } else {
+        offlineTitle.textContent = "Çevrimiçi";
+        offlineText.textContent = "Sunucuya tekrardan bağlanıldı.";
+        offlineAlert.classList.add("show");
+        setTimeout(function () {
+            if (navigator.onLine) offlineAlert.classList.remove("show");
+        }, 1800);
+    }
+}
+window.addEventListener("offline", updateConnection);
+window.addEventListener("online", updateConnection);
+if (!navigator.onLine) updateConnection();
+
+/* ========== BAŞLAT ========== */
+applyTheme();
+haberleriYukle();
+</script>
+
+</body>
+</html>
