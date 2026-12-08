@@ -61,6 +61,41 @@ button:focus, button:active, a:focus, a:active { outline: none; box-shadow: none
 /* Metin kopyalama engeli (input'lar hariç) */
 * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 input, textarea { -webkit-user-select: text; user-select: text; }
+.mm-wrap { position: relative; display: inline-block; }
+
+.mm-btn {
+  padding: 10px 16px; border: 0; border-radius: 10px;
+  background: #ff7a18; color: #fff; cursor: pointer;
+}
+
+.mm-menu {
+  position: absolute;
+  top: calc(100% + 8px);   /* butonun hemen altı */
+  left: 0;                 /* sağa yaslamak için: left:auto; right:0; */
+  width: 220px; padding: 12px;
+  background: #1e1e24; color: #fff;
+  border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  z-index: 999;
+
+  /* kapalıyken görünmez ve tıklanmaz */
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+.mm-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.mm-menu h3 { margin: 0 0 10px; font-size: 15px; }
+
+.mm-menu button {
+  display: block; width: 100%; margin-bottom: 6px; padding: 8px;
+  border: 0; border-radius: 8px; background: #2d2d36; color: #fff;
+  text-align: left; cursor: pointer;
+}
+.mm-menu button:hover { background: #3a3a46; }
+
+.mm-menu .mm-more { background: transparent; color: #ff7a18; text-align: center; }
+
+.mm-extra { display: none; }
+.mm-extra.open { display: block; }
 </style>
 </head>
 <body>
@@ -68,6 +103,23 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 <!--- anasayfa --->
 <div id="anasayfa" class="sayfa aktif">
     <button class="accmenubtn" onclick="sayfaGoster('hesap')">😄</button>
+<div class="mm-wrap">
+  <button class="mm-btn" onclick="mmToggle(this)">Uygulamalar</button>
+
+  <div class="mm-menu">
+    <h3>Ana Başlık</h3>
+
+    <button onclick="alert('Buton 1')">Buton 1</button>
+    <button onclick="alert('Buton 2')">Buton 2</button>
+
+    <div class="mm-extra">
+      <button onclick="alert('Buton 3')">Buton 3</button>
+      <button onclick="alert('Buton 4')">Buton 4</button>
+    </div>
+
+    <button class="mm-more" onclick="mmMore(this)">Daha fazla ▾</button>
+  </div>
+</div>
     <h1>Orang!</h1>
     <input class="input" id="aramabar-ana" placeholder="Arama yap veya bir URL gir.">
     <div style="height: 20px;"></div>
@@ -459,6 +511,30 @@ function updateConnection() {
 window.addEventListener("offline", updateConnection);
 window.addEventListener("online", updateConnection);
 if (!navigator.onLine) updateConnection();
+
+// Menüyü aç/kapat
+function mmToggle(btn) {
+  const menu = btn.closest('.mm-wrap').querySelector('.mm-menu');
+  // diğer açık menüleri kapat
+  document.querySelectorAll('.mm-menu.open').forEach(m => {
+    if (m !== menu) m.classList.remove('open');
+  });
+  menu.classList.toggle('open');
+}
+
+// "Daha fazla" bölümünü aç/kapat
+function mmMore(btn) {
+  const extra = btn.closest('.mm-menu').querySelector('.mm-extra');
+  const acik = extra.classList.toggle('open');
+  btn.textContent = acik ? 'Daha az ▴' : 'Daha fazla ▾';
+}
+
+// Dışarı basınca kapat
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.mm-wrap')) {
+    document.querySelectorAll('.mm-menu.open').forEach(m => m.classList.remove('open'));
+  }
+});
 
 /* ========== BAŞLAT ========== */
 applyTheme();
