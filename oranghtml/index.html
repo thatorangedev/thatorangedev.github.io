@@ -1157,6 +1157,35 @@ sure: 100
 id: html-23
 dil: html
 unite: Sistemler ve Kodlama
+---
+coktan: iframe içeriğinin URL değerini hangi öznitelik belirler?
++ {{src}}
+- {{href}}
+- {{style}}
+---
+kod: Ana başlığı {{Öneriler}} olan ve paragrafı {{Önerilerinizi bana söyleyebilirsiniz}} olan bir {{div}} bölgesi oluşturun.
+~~~cevap
+<div>
+<h1>Öneriler</h1>
+<p>Önerilerinizi bana söyleyebilirsiniz</p>
+</div>
+---
+yanlis-satir: Yanlış satırı işaretle.
+~~~html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Arama</title>
+</header>
+<body>
+<p>Selam</p>
+</body>
+</html>
+~~~
+=5
+---
+dogruyanlis: {{<main>}} sayfanın ana içeriğini barındırır.
+=doğru
 =====
 # CSS’nin Temel Yapısı
 id: css-1
