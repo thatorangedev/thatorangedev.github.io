@@ -156,6 +156,13 @@ input, textarea { -webkit-user-select: text; user-select: text; }
         <h4 style="margin-bottom: 6px;">Görünüm</h4>
         <button id="themeButton" onclick="toggleTheme()">☀ Açık Mod</button>
     </div>
+<button onclick="sayfaGoster('izinlisitelerlist')">İzinli Siteler Listesi</button>
+</div>
+<div id="izinlisitelerlist" class="sayfa">
+    <button class="anasayfa-at" onclick="sayfaGoster('hesap')">← Geri</button>
+    <h2>İzinli Siteler</h2>
+    <input type="search" id="siteAra" placeholder="İzin verilen sitelerde ara...">
+    <ul id="izinliSiteListesi"></ul>
 </div>
 <div id="app" class="sayfa">
 <button onclick="sayfaGoster('anasayfa')" class="anasayfa-at">← Anasayfa</button>
@@ -283,7 +290,9 @@ const IZINLI_SITELER = [
     "placehold.co",
     "kahoot.it",
     "embed.kahoot.it",
-    "bing.com/copilotsearch?q=test"
+    "bing.com",
+"news.google.com",
+"thatorangedev.github.io"
 ];
 /* ========== SAYFALAR ARASI GEZİNME ========== */
 function sayfaGoster(sayfaId) {
@@ -541,6 +550,19 @@ document.addEventListener('click', (e) => {
     document.querySelectorAll('.mm-menu.open').forEach(m => m.classList.remove('open'));
   }
 });
+
+function izinliSiteleriListele() {
+    const liste = document.getElementById("izinliSiteListesi");
+    const arama = document.getElementById("siteAra").value.toLocaleLowerCase("tr").trim();
+    liste.innerHTML = "";
+    IZINLI_SITELER.filter(site => site.toLocaleLowerCase("tr").includes(arama)).forEach(site => {
+        const li = document.createElement("li");
+        li.textContent = site;
+        liste.appendChild(li);
+    });
+}
+document.getElementById("siteAra").addEventListener("input", izinliSiteleriListele);
+izinliSiteleriListele();
 
 /* ========== BAŞLAT ========== */
 applyTheme();
