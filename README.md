@@ -1,2 +1,2 @@
 # thatorangedev.github.io
-Personal GitHub Pages website
+Personal GitHub Pages website.
