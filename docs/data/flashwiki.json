@@ -1,0 +1,29 @@
+{
+  "title": "Nasıl Yapılır?",
+  "subtitle": "wikiorang dokümantasyon şablonuna hoş geldin. Her makale tek bir JSON dosyasından otomatik oluşturulur.",
+  "badge": "REHBER",
+  "updated": "24 Aralık 2026",
+  "sections": [
+    {
+      "heading": "1. Yeni Sayfa Ekleme",
+      "paragraphs": [
+        "Yeni bir wiki sayfası oluşturmak için docs/data/ klasörünün içine yeni bir JSON dosyası eklemen yeterli.",
+        "Örneğin kurulum.json eklersen sayfa otomatik olarak /docs/kurulum adresinde aynı gradyanlı tasarımla açılır."
+      ]
+    },
+    {
+      "heading": "2. Örnek Push Komutu",
+      "paragraphs": [
+        "Dosyayı ekledikten sonra değişiklikleri GitHub'a göndermek için:"
+      ],
+      "code": "git add .\ngit commit -m \"yeni wiki makalesi\"\ngit push"
+    },
+    {
+      "heading": "3. Not",
+      "paragraphs": [
+        "Tüm sayfalar aynı index.html, style.css ve app.js dosyalarını paylaşır; tasarım değiştirmek istediğinde sadece style.css dosyasını düzenlemen yeterlidir."
+      ],
+      "callout": "404.html dosyasını index.html ile aynı tutmayı unutma; uzantısız linkler bu sayede çalışır."
+    }
+  ]
+}
