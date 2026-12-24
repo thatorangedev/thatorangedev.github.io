@@ -43,7 +43,7 @@ function renderList(pages) {
     html += `
       <section class="page-item">
         ${badge}
-        <h2><a href="/docs/${slug}">${title}</a></h2>
+        <h2><a href="/docs/?p=${encodeURIComponent(item.slug)}">${title}</a></h2>
         ${summary}
       </section>
     `;
