@@ -1,2 +1,2 @@
 # thatorangedev.github.io
-Personal GitHub Pages website.
+github pages sayfama hoşgeldiniz genel sitelerim burada bulunuyor :)
